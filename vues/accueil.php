@@ -66,43 +66,17 @@
         <a href="#" class="voir-plus">Voir la boutique ↗</a>
       </div>
       <div class="grille">
-        <article class="creation">
-          <div class="visuel">
-            <img src="https://placehold.co/300x300?text=Creation" alt="Bol Aube en céramique">
-            <span class="etiquette">Coup de cœur</span>
-            <button type="button" class="favori" aria-label="Ajouter Bol Aube aux favoris">♡</button>
-          </div>
-          <h3><a href="#">Bol Aube</a></h3>
-          <p class="prix">38 €</p>
-          <p class="artisan">Camille Roussel · Lyon</p>
-        </article>
-        <article class="creation">
-          <div class="visuel">
-            <img src="https://placehold.co/300x300?text=Creation" alt="Vase Sillage en céramique">
-            <button type="button" class="favori" aria-label="Ajouter Vase Sillage aux favoris">♡</button>
-          </div>
-          <h3><a href="#">Vase Sillage</a></h3>
-          <p class="prix">64 €</p>
-          <p class="artisan">Camille Roussel · Lyon</p>
-        </article>
-        <article class="creation">
-          <div class="visuel">
-            <img src="https://placehold.co/300x300?text=Creation" alt="Planche à découper en noyer">
-            <button type="button" class="favori" aria-label="Ajouter Planche Noyer aux favoris">♡</button>
-          </div>
-          <h3><a href="#">Planche Noyer</a></h3>
-          <p class="prix">52 €</p>
-          <p class="artisan">Julien Morel · Annecy</p>
-        </article>
-        <article class="creation">
-          <div class="visuel">
-            <img src="https://placehold.co/300x300?text=Creation" alt="Plaid Lisière en lin">
-            <button type="button" class="favori" aria-label="Ajouter Plaid Lisière aux favoris">♡</button>
-          </div>
-          <h3><a href="#">Plaid Lisière</a></h3>
-          <p class="prix">95 €</p>
-          <p class="artisan">Jeanne Perrin · Lyon</p>
-        </article>
+        <?php foreach ($produits as $produit): ?>
+  <article class="creation">
+    <div class="visuel">
+      <img src="https://placehold.co/300x300?text=Creation" alt="<?= htmlspecialchars($produit["nom"]) ?>">
+      <button type="button" class="favori" aria-label="Ajouter <?= htmlspecialchars($produit["nom"]) ?> aux favoris">♡</button>
+    </div>
+    <h3><a href="#"><?= htmlspecialchars($produit["nom"]) ?></a></h3>
+    <p class="prix"><?= number_format((float) $produit["prix"], 2, ",", " ") ?> €</p>
+    <p class="artisan"><?= htmlspecialchars($produit["prenom"] . " " . $produit["nom_artisan"]) ?> · <?= htmlspecialchars($produit["ville"]) ?></p>
+  </article>
+<?php endforeach; ?>
       </div>
     </section>
 

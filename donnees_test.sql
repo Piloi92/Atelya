@@ -22,3 +22,10 @@ INSERT INTO evenement (id_artisan, titre, type, description, date_evenement, adr
   ((SELECT id_utilisateur FROM utilisateur WHERE email = 'camille@test.fr'), 'Les mains dans la terre', 'atelier', 'Initiation au tournage', '2027-01-16 10:00:00', '12 rue Mercière', 'Lyon', 45.762300, 4.831800, 8, 65.00, 'publie'),
   ((SELECT id_utilisateur FROM utilisateur WHERE email = 'jeanne@test.fr'), 'Tisser son premier ouvrage', 'atelier', 'Découverte du tissage', '2027-01-23 14:00:00', '5 rue de Bretagne', 'Paris', 48.863200, 2.361500, 6, 75.00, 'publie'),
   ((SELECT id_utilisateur FROM utilisateur WHERE email = 'julien@test.fr'), 'Marché des créateurs', 'marche', 'Marché d''artisans', '2027-02-06 09:00:00', 'Place Saint-François', 'Annecy', 45.899500, 6.125100, 50, 0.00, 'publie');
+
+-- Produits (accueil, section Sélection)
+INSERT INTO produit (id_artisan, nom, description, prix, stock, image, statut) VALUES
+  ((SELECT id_utilisateur FROM utilisateur WHERE email = 'camille@test.fr'), 'Bol Aube', 'Bol en grès émaillé', 38.00, 5, NULL, 'publie'),
+  ((SELECT id_utilisateur FROM utilisateur WHERE email = 'camille@test.fr'), 'Vase Sillage', 'Vase tourné à la main', 64.00, 3, NULL, 'publie'),
+  ((SELECT id_utilisateur FROM utilisateur WHERE email = 'julien@test.fr'), 'Planche Noyer', 'Planche à découper en noyer massif', 52.00, 8, NULL, 'publie'),
+  ((SELECT id_utilisateur FROM utilisateur WHERE email = 'jeanne@test.fr'), 'Plaid Lisière', 'Plaid en lin tissé', 95.00, 2, NULL, 'publie');
