@@ -1,0 +1,6 @@
+/* CSS provisoire : à remplacer par le CSS de l'accueil (TACHE-6) */
+body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 1100px; padding: 0 16px; }
+img { max-width: 100%; height: auto; }
+.menu ul, .pied-de-page ul { list-style: none; padding: 0; }
+.faq details { border-bottom: 1px solid #ddd; padding: 10px 0; }
+.faq summary { cursor: pointer; font-weight: 600; }

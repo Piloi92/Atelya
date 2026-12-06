@@ -1,0 +1,13 @@
+Squelette MVC Atelya
+
+Mettre le dossier dans C:\xampp\htdocs\atelya
+URL : http://localhost/atelya/index.php
+
+Ajouter une page (ex. mentions légales) :
+1. index.php : ajouter la cible dans $autorises
+2. controleurs/<cible>.php : lit $_GET["fonction"], appelle le modèle, choisit la vue
+3. modeles/<cible>.php : uniquement le SQL (requêtes préparées si donnée du visiteur)
+4. vues/<cible>.php : uniquement l'affichage, htmlspecialchars sur tout ce qui est affiché
+5. vues/entete.php : ajouter le lien dans le menu
+
+Règles : aucun SQL dans les vues ni contrôleurs, aucun HTML dans les modèles.
