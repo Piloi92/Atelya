@@ -5,6 +5,7 @@
   --texte: #5c4030;
   --terracotta: #a8432a;
   --bordure: #9c7b5e;
+  --vert: #6a8e7e;
 }
 body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 1100px; padding: 0 16px; }
 img { max-width: 100%; height: auto; }
@@ -53,4 +54,25 @@ font-family: "Cormorant Garamond", serif;
   width: 100%;
   display: block;
   margin-bottom: 16px;
+}
+
+/* ===== Carte ===== */
+#carte {
+  height: 500px;
+}
+
+.pastille {
+  display: inline-block;
+  width : 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+
+.pastille-artisan {
+  background-color :var(--vert);
+}
+
+.pastille-evenement {
+  background-color: var(--terracotta);
 }
