@@ -16,3 +16,17 @@ function derniersProduits(): array
         ")
         ->fetchAll();
 }
+
+function prochainsEvenements(): array
+{
+    return connexion()
+        ->query("
+            SELECT e.type, e.prix, e.titre, e.ville, e.date_evenement, e.nb_places, u.prenom, u.nom AS nom_artisan
+            FROM evenement e
+            JOIN utilisateur u ON e.id_artisan = u.id_utilisateur
+            WHERE e.statut = 'publie' AND e.date_evenement > NOW()
+            ORDER BY e.date_evenement ASC
+            LIMIT 3
+        ")
+        ->fetchAll();
+}

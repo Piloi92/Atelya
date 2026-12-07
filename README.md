@@ -33,4 +33,4 @@ Règles : aucun SQL dans les vues ni les contrôleurs, aucun HTML dans les modè
 
 - Toujours `git pull` avant de commencer
 - `git add -A`, `git commit -m "..."`, `git push` dès qu'une partie marche
-- Dans `css/style.css`, chacun écrit dans sa propre section
+- Dans `css/style.css`, chacun écrit dans sa propre section avec /* ===== Section en question ===== */

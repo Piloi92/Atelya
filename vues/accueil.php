@@ -100,27 +100,17 @@
         <a href="#" class="voir-plus">Tous les ateliers ↗</a>
       </div>
       <div class="grille">
-        <article class="atelier">
-          <img src="https://placehold.co/400x260?text=Atelier" alt="Atelier de céramique">
-          <p class="theme">Céramique <span class="tarif">65 € / pers.</span></p>
-          <h3>Les mains dans la terre</h3>
-          <p>Lyon 2e · Atelier Roussel<br><time datetime="2026-11-14T10:00">Sam. 14 novembre · 10h–12h30</time></p>
-          <p>4 places restantes · <a href="#">Découvrir ↗</a></p>
-        </article>
-        <article class="atelier">
-          <img src="https://placehold.co/400x260?text=Atelier" alt="Atelier de tissage">
-          <p class="theme">Textile <span class="tarif">75 € / pers.</span></p>
-          <h3>Tisser son premier ouvrage</h3>
-          <p>Lyon 1er · Maison Lisière<br><time datetime="2026-11-15T14:00">Dim. 15 novembre · 14h–17h</time></p>
-          <p>6 places restantes · <a href="#">Découvrir ↗</a></p>
-        </article>
-        <article class="atelier">
-          <img src="https://placehold.co/400x260?text=Atelier" alt="Atelier de sculpture sur bois">
-          <p class="theme">Bois <span class="tarif">59 € / pers.</span></p>
-          <h3>Une cuillère, un morceau de bois</h3>
-          <p>Villeurbanne · L'établi<br><time datetime="2026-11-21T09:30">Sam. 21 novembre · 9h30–12h30</time></p>
-          <p>3 places restantes · <a href="#">Découvrir ↗</a></p>
-        </article>
+        <?php foreach ($evenements as $evenement): ?>
+          <article class="atelier">
+            <img src="https://placehold.co/400x260?text=Atelier" alt="<?= htmlspecialchars($evenement["titre"]) ?>">
+            <p class="theme"><?= htmlspecialchars(ucfirst($evenement["type"])) ?>
+              <span class="tarif"><?= number_format((float) $evenement["prix"], 2, ",", " ") ?> € / pers.</span></p>
+            <h3><?= htmlspecialchars($evenement["titre"]) ?></h3>
+            <p><?= htmlspecialchars($evenement["ville"]) ?> · Atelier <?= htmlspecialchars($evenement["nom_artisan"]) ?><br>
+              <time datetime="<?= date("Y-m-d\TH:i", strtotime($evenement["date_evenement"])) ?>"><?= date("d/m/Y à H\hi", strtotime($evenement["date_evenement"])) ?></time></p>
+            <p><?= (int) $evenement["nb_places"] ?> places · <a href="#">Découvrir ↗</a></p>
+          </article>
+        <?php endforeach; ?>
       </div>
     </section>
 
