@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= htmlspecialchars($langue) ?>">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,13 +21,19 @@
 
     <nav class="menu">
       <ul>
-        <li><a href="index.php"<?= ($_GET["cible"] ?? "accueil") === "accueil" ? ' aria-current="page"' : "" ?>>Accueil</a></li>
-        <li><a href="#">La boutique</a></li>
-        <li><a href="#">Les ateliers</a></li>
-        <li><a href="#">Nos artisans</a></li>
-        <li><a href="#">Le journal</a></li>
+        <li><a href="index.php"<?= ($_GET["cible"] ?? "accueil") === "accueil" ? ' aria-current="page"' : "" ?>><?= htmlspecialchars(t("menu_accueil")) ?></a></li>
+        <li><a href="#"><?= htmlspecialchars(t("menu_boutique")) ?></a></li>
+        <li><a href="#"><?= htmlspecialchars(t("menu_ateliers")) ?></a></li>
+        <li><a href="#"><?= htmlspecialchars(t("menu_artisans")) ?></a></li>
+        <li><a href="#"><?= htmlspecialchars(t("menu_journal")) ?></a></li>
       </ul>
     </nav>
+
+    <!-- Choix de la langue : garde la page en cours et ajoute ?lang=... -->
+    <p class="langues">
+      <a href="?<?= htmlspecialchars(http_build_query(array_merge($_GET, ["lang" => "fr"]))) ?>" lang="fr"<?= $langue === "fr" ? ' aria-current="true"' : "" ?>>FR</a> |
+      <a href="?<?= htmlspecialchars(http_build_query(array_merge($_GET, ["lang" => "en"]))) ?>" lang="en"<?= $langue === "en" ? ' aria-current="true"' : "" ?>>EN</a>
+    </p>
 
     <div class="outils">
       <a href="#" aria-label="Rechercher"><img src="https://placehold.co/24x24" alt=""></a>

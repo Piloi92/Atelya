@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
-
+session_start();
+require __DIR__ . "/langue.php";
 // ---------- Routeur : seul point d'entrée du site ----------
 // index.php                    -> accueil
 // index.php?cible=faq          -> FAQ
