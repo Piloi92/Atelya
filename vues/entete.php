@@ -7,8 +7,8 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600&display=swap">
 </head>
-<body>
 
+<body>
   <!-- Bandeau d'annonce -->
   <p class="annonce">Des objets qui ont une âme · Des rencontres qui laissent une trace</p>
 
