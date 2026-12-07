@@ -112,6 +112,7 @@
           </article>
         <?php endforeach; ?>
       </div>
+      <a href="index.php?cible=carte" class="bouton">Voir les ateliers sur la carte</a>
     </section>
 
     <!-- Étapes -->
