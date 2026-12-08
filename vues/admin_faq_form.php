@@ -1,4 +1,5 @@
 <?php /* Variables : $titre, $faq, $erreur, $csrf, $modification, $id. */ ?>
+<?php require __DIR__ . "/entete.php"; ?>
 <h1><?= htmlspecialchars($titre) ?></h1>
 
 <?php if ($erreur !== ""): ?>
@@ -23,3 +24,5 @@
   <button type="submit"><?= $modification ? "Enregistrer" : "Ajouter" ?></button>
   <a href="index.php?cible=admin_faq&fonction=liste">Annuler</a>
 </form>
+
+<?php require __DIR__ . "/pied.php"; ?>
