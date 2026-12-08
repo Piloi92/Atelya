@@ -24,7 +24,7 @@
         <li><a href="index.php"<?= ($_GET["cible"] ?? "accueil") === "accueil" ? ' aria-current="page"' : "" ?>><?= htmlspecialchars(t("menu_accueil")) ?></a></li>
         <li><a href="#"><?= htmlspecialchars(t("menu_boutique")) ?></a></li>
         <li><a href="#"><?= htmlspecialchars(t("menu_ateliers")) ?></a></li>
-        <li><a href="#"><?= htmlspecialchars(t("menu_artisans")) ?></a></li>
+        <li><a href="index.php?cible=carte"><?= htmlspecialchars(t("menu_artisans")) ?></a></li>
         <li><a href="#"><?= htmlspecialchars(t("menu_journal")) ?></a></li>
       </ul>
     </nav>
