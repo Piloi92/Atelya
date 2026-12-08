@@ -194,6 +194,30 @@ font-family: "Cormorant Garamond", serif;
   display: block;
   margin-bottom: 16px;
 }
+.form-admin input[type="text"],
+.form-admin input[type="number"] {
+  width: 100%;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.table-admin {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+.table-admin th,
+.table-admin td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 2px solid var(--bordure);
+}
+
+.table-admin th {
+  color: var(--brun);
+}
 
 /* ===== Carte ===== */
 #carte {
