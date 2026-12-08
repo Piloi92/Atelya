@@ -9,8 +9,9 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// À ADAPTER : utiliser le même contrôle d'accès que les autres pages du back office.
-if (($_SESSION["role"] ?? "") !== "admin") {
+// Réservé aux administrateurs : le rôle est rangé dans la session à la connexion
+// (voir ouvrirSession() dans controleurs/utilisateurs.php).
+if (($_SESSION["utilisateur"]["role"] ?? "") !== "admin") {
     http_response_code(403);
     $titre = "Accès refusé";
     $message = "Cette page est réservée aux administrateurs.";

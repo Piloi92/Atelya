@@ -37,7 +37,7 @@
 
     <div class="outils">
       <a href="#" aria-label="Rechercher"><img src="https://placehold.co/24x24" alt=""></a>
-      <a href="#" aria-label="Mon compte"><img src="https://placehold.co/24x24" alt=""></a>
+      <a href="index.php?cible=utilisateurs&amp;fonction=connexion" aria-label="Mon compte"><img src="https://placehold.co/24x24" alt=""></a>
       <a href="#" aria-label="Mes réservations (3)">
         <img src="https://placehold.co/24x24" alt="">
         <span class="compteur">3</span>
@@ -45,4 +45,23 @@
     </div>
   </header>
 
+  <!-- Connexion : affiche qui est connecté, sinon les liens Connexion / Créer un compte -->
+  <p class="compte">
+<?php if (isset($_SESSION["utilisateur"])): ?>
+    Bonjour <?= htmlspecialchars($_SESSION["utilisateur"]["prenom"]) ?> ·
+<?php if ($_SESSION["utilisateur"]["role"] === "admin"): ?>
+    <a href="index.php?cible=admin_faq">Administration</a> ·
+<?php endif; ?>
+    <a href="index.php?cible=utilisateurs&amp;fonction=deconnexion&amp;csrf=<?= htmlspecialchars($_SESSION["csrf"] ?? "") ?>">Se déconnecter</a>
+<?php else: ?>
+    <a href="index.php?cible=utilisateurs&amp;fonction=connexion">Connexion</a> /
+    <a href="index.php?cible=utilisateurs&amp;fonction=inscription">Créer un compte</a>
+<?php endif; ?>
+  </p>
+
   <main>
+<?php if (isset($_SESSION["message"])): ?>
+    <!-- Message affiché une seule fois (après connexion, inscription, déconnexion…) -->
+    <p class="succes" role="status"><?= htmlspecialchars($_SESSION["message"]) ?></p>
+    <?php unset($_SESSION["message"]); ?>
+<?php endif; ?>

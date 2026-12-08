@@ -227,10 +227,17 @@ CREATE TABLE `utilisateur` (
   `nom` varchar(50) NOT NULL,
   `prenom` varchar(50) NOT NULL,
   `email` varchar(100) NOT NULL,
+  `telephone` varchar(20) DEFAULT NULL,
   `mot_de_passe` varchar(255) NOT NULL,
   `role` enum('client','artisan','admin') NOT NULL DEFAULT 'client',
+  `nom_atelier` varchar(100) DEFAULT NULL,
   `description_atelier` text DEFAULT NULL,
+  `adresse` varchar(255) DEFAULT NULL,
+  `complement_adresse` varchar(255) DEFAULT NULL,
+  `code_postal` varchar(10) DEFAULT NULL,
   `ville` varchar(100) DEFAULT NULL,
+  `pays` varchar(60) DEFAULT NULL,
+  `siret` char(14) DEFAULT NULL,
   `latitude` decimal(9,6) DEFAULT NULL,
   `longitude` decimal(9,6) DEFAULT NULL,
   `date_inscription` datetime DEFAULT current_timestamp()
@@ -345,7 +352,8 @@ ALTER TABLE `suivi_fabrication`
 --
 ALTER TABLE `utilisateur`
   ADD PRIMARY KEY (`id_utilisateur`),
-  ADD UNIQUE KEY `email` (`email`);
+  ADD UNIQUE KEY `email` (`email`),
+  ADD UNIQUE KEY `siret` (`siret`);
 
 --
 -- AUTO_INCREMENT pour les tables déchargées
