@@ -10,13 +10,13 @@
 
 <body>
   <!-- Bandeau d'annonce -->
-  <p class="annonce">Des objets qui ont une âme · Des rencontres qui laissent une trace</p>
+  <p class="annonce"><?= htmlspecialchars(t("annonce")) ?></p>
 
   <!-- En-tête : logo, menu, outils -->
   <header class="entete">
     <a href="index.php" class="logo">
       <img src="img/logo-atelya.jpg" alt="Atelya" width="160">
-      <span class="signature">Objets &amp; rencontres</span>
+      <span class="signature"><?= htmlspecialchars(t("signature")) ?></span>
     </a>
 
     <nav class="menu">
