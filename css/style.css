@@ -316,13 +316,13 @@ font-family: "Cormorant Garamond", serif;
 }
 
 .copyright {
-  grid-column: 1 / -1;     
-  border-top: 1px solid rgba(61, 33, 20, 0.3);
+  grid-column: 1 / -1;
+  border-top: 1px solid rgba(61, 33, 20, 0.2); 
 }
 
 .legal {
   grid-column: 1 / -1;
-  justify-self: end;        /* poussé à droite, par-dessus la même ligne */
+  justify-self: end;      /* poussé à droite, par-dessus la même ligne */
 }
 
 /* ===== Mobile ===== */
