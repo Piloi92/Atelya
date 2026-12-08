@@ -133,6 +133,9 @@ img { max-width: 100%; height: auto; }
   font-weight: 600;
 }
 
+.compte a:hover {
+  color: var(--brun);
+}
 /* ===== Fin de l'Entête ===== */
 
 
