@@ -3,6 +3,14 @@ declare(strict_types=1);
 
 require_once __DIR__ . "/../modeles/mentions.php";
 
+if (($_SESSION["role"] ?? "") !== "admin") {
+    http_response_code(403);
+    $titre = "Accès refusé";
+    $message = "Cette page est réservée aux administrateurs.";
+    require __DIR__ . "/../vues/erreur.php";
+    exit;
+}
+
 $erreur = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
