@@ -136,16 +136,7 @@ img { max-width: 100%; height: auto; }
 /* ===== Fin de l'Entête ===== */
 
 
-
-
-
-
-
-
-
-
-
-
+/* ===== Bouton contact ===== */
 .btn-contact {
   padding: 10px 20px;
   background: var(--terracotta);
@@ -158,6 +149,11 @@ img { max-width: 100%; height: auto; }
   background: var(--brun);
 }
 
+.btn-contact:active {
+  background: var(--vert);
+  transform: translateY(2px);
+}
+/* ===== Fin du bouton contact ===== */
 
 
 
@@ -181,6 +177,9 @@ font-family: "Cormorant Garamond", serif;
   line-height: 1.6;
   margin-top: 10px;
 }
+/* ===== Fin FAQ ===== */
+
+
 
 /* ===== Backoffice ===== */
 .succes {
@@ -236,7 +235,11 @@ font-family: "Cormorant Garamond", serif;
 #carte {
   height: 500px;
 }
+/*====== Fin de carte ======*/
 
+
+
+/* ===== Pastilles ===== */
 .pastille {
   display: inline-block;
   width : 12px;
@@ -252,96 +255,9 @@ font-family: "Cormorant Garamond", serif;
 .pastille-evenement {
   background-color: var(--terracotta);
 }
+/* ===== Fin Pastilles ===== */
 
 
-
-
-/* ===== Pied de page ===== */
-.pied-de-page {
-  display: grid;
-  grid-template-columns: 1.6fr repeat(3, 1fr);  /* cette ligne définit la structure de la grille avec comme largeur pour la colonne d'identité et les colonnes de liens */
-  column-gap: 32px;
-  row-gap: 32px;
-  align-items: start;
-  background-color: var(--vert);
-  color: var(--brun);
-  font-family: "Inter", sans-serif;
-  font-size: 12px;
-  padding: 40px 32px 20px;
-}
-
-.pied-de-page a {
-  color: var(--brun);
-  text-decoration: none;
-}
-
-.pied-de-page a:hover {
-  text-decoration: underline;
-}
-
-/* a étudié */
-.identite img {
-  display: block;
-  margin-bottom: 16px;
-}
-
-.identite p {
-  margin: 0 0 8px;
-  line-height: 1.6;
-}
-
-.pied-de-page h2 {
-  font-family: "Cormorant Garamond", serif;
-  font-weight: 700;
-  font-size: 14px;
-  margin: 0 0 12px;
-}
-
-.pied-de-page ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.pied-de-page li {
-  margin-bottom: 8px;
-}
-
-.copyright,
-.legal {
-  grid-row: 2;            
-  margin: 0;
-  padding-top: 16px;
-  font-size: 10px;
-}
-
-.copyright {
-  grid-column: 1 / -1;
-  border-top: 1px solid rgba(61, 33, 20, 0.2); 
-}
-
-.legal {
-  grid-column: 1 / -1;
-  justify-self: end;      /* poussé à droite, par-dessus la même ligne */
-}
-
-/* ===== Mobile ===== */
-@media (max-width: 768px) {
-  .pied-de-page {
-    grid-template-columns: 1fr 1fr;
-  }
-  .identite {
-    grid-column: 1 / -1;
-  }
-  .copyright,
-  .legal {
-    grid-row: auto;         /* on les empile */
-    justify-self: start;
-  }
-  .legal {
-    padding-top: 0;
-  }
-}
 
 /* ===== Connexion / Inscription ===== */
 /* Toutes les classes de cette section commencent par "auth-" (authentification)
@@ -660,3 +576,92 @@ font-family: "Cormorant Garamond", serif;
   }
 }
 /* ===== Fin Connexion / Inscription ===== */
+
+
+
+/* ===== Pied de page ===== */
+.pied-de-page {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(3, 1fr);  /* cette ligne définit la structure de la grille avec comme largeur pour la colonne d'identité et les colonnes de liens */
+  column-gap: 32px;
+  row-gap: 32px;
+  align-items: start;
+  background-color: var(--vert);
+  color: var(--brun);
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  padding: 40px 32px 20px;
+}
+
+.pied-de-page a {
+  color: var(--brun);
+  text-decoration: none;
+}
+
+.pied-de-page a:hover {
+  text-decoration: underline;
+}
+
+/* a étudié */
+.identite img {
+  display: block;
+  margin-bottom: 16px;
+}
+
+.identite p {
+  margin: 0 0 8px;
+  line-height: 1.6;
+}
+
+.pied-de-page h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 700;
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+
+.pied-de-page ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pied-de-page li {
+  margin-bottom: 8px;
+}
+
+.copyright,
+.legal {
+  grid-row: 2;            
+  margin: 0;
+  padding-top: 16px;
+  font-size: 10px;
+}
+
+.copyright {
+  grid-column: 1 / -1;
+  border-top: 1px solid rgba(61, 33, 20, 0.2); 
+}
+
+.legal {
+  grid-column: 1 / -1;
+  justify-self: end;      /* poussé à droite, par-dessus la même ligne */
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 768px) {
+  .pied-de-page {
+    grid-template-columns: 1fr 1fr;
+  }
+  .identite {
+    grid-column: 1 / -1;
+  }
+  .copyright,
+  .legal {
+    grid-row: auto;         /* on les empile */
+    justify-self: start;
+  }
+  .legal {
+    padding-top: 0;
+  }
+}
