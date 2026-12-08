@@ -525,7 +525,6 @@ font-family: "Cormorant Garamond", serif;
 .auth-bouton:hover {
   background-color: var(--brun);
   border-color: var(--brun);
-  color: #fff;
 }
 
 .auth-bouton-secondaire {
