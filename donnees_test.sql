@@ -29,3 +29,8 @@ INSERT INTO produit (id_artisan, nom, description, prix, stock, image, statut) V
   ((SELECT id_utilisateur FROM utilisateur WHERE email = 'camille@test.fr'), 'Vase Sillage', 'Vase tourné à la main', 64.00, 3, NULL, 'publie'),
   ((SELECT id_utilisateur FROM utilisateur WHERE email = 'julien@test.fr'), 'Planche Noyer', 'Planche à découper en noyer massif', 52.00, 8, NULL, 'publie'),
   ((SELECT id_utilisateur FROM utilisateur WHERE email = 'jeanne@test.fr'), 'Plaid Lisière', 'Plaid en lin tissé', 95.00, 2, NULL, 'publie');
+
+-- Comptes de test pour la connexion (mot de passe : Atelya2026!)
+INSERT INTO utilisateur (nom, prenom, email, telephone, mot_de_passe, role) VALUES
+  ('Atelya', 'Admin', 'admin@test.fr', '01 23 45 67 89', '$2y$10$1t19GN7Hl7z1WdqiUSwUUeyhmifeIx1JzZxSBLeixkqisALzETVLa', 'admin'),
+  ('Bernard', 'Louise', 'client@test.fr', '06 12 34 56 78', '$2y$10$1t19GN7Hl7z1WdqiUSwUUeyhmifeIx1JzZxSBLeixkqisALzETVLa', 'client');
