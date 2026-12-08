@@ -3,21 +3,21 @@
     <!-- Accroche principale -->
     <section class="promesse">
       <div class="editorial">
-        <p class="rubrique">Le goût des choses vraies</p>
-        <h1>Des mains.<br>Des matières.<br>Des histoires.</h1>
-        <p>Des objets façonnés avec soin et des ateliers pour renouer avec le plaisir de créer. Rencontrez l'artisanat, tout simplement.</p>
+        <p class="rubrique"><?= htmlspecialchars(t("accueil_rubrique")) ?></p>
+        <h1><?= htmlspecialchars(t("accueil_titre_1")) ?><br><?= htmlspecialchars(t("accueil_titre_2")) ?><br><?= htmlspecialchars(t("accueil_titre_3")) ?></h1>
+        <p class="intro"><?= htmlspecialchars(t("accueil_intro")) ?></p>
         <div class="actions">
-          <a href="#" class="bouton">Explorer la boutique</a>
-          <a href="#" class="bouton bouton-secondaire">Trouver un atelier</a>
+          <a href="#" class="bouton"><?= htmlspecialchars(t("accueil_btn_boutique")) ?></a>
+          <a href="#" class="bouton bouton-secondaire"><?= htmlspecialchars(t("accueil_btn_atelier")) ?></a>
         </div>
-        <p class="note">Fait main en France · Choisi pour durer</p>
+        <p class="note"><?= htmlspecialchars(t("accueil_note")) ?></p>
       </div>
 
       <figure class="savoir-faire">
-        <img src="https://placehold.co/600x700?text=Atelier" alt="Céramiste façonnant un bol dans son atelier">
+        <img src="https://placehold.co/600x700?text=Atelier" alt="<?= htmlspecialchars(t("accueil_photo_alt")) ?>">
         <figcaption>
-          <strong>Dans l'atelier de Camille Roussel</strong><br>
-          Céramiste à Lyon · Depuis 2018
+          <strong><?= htmlspecialchars(t("accueil_photo")) ?></strong><br>
+          <?= htmlspecialchars(t("accueil_photo_txt")) ?>
         </figcaption>
       </figure>
     </section>
@@ -25,35 +25,35 @@
     <!-- Engagements -->
     <section class="engagements" aria-label="Nos engagements">
       <ul>
-        <li><img src="https://placehold.co/24x24" alt=""> 100 % fait main</li>
-        <li><img src="https://placehold.co/24x24" alt=""> Des artisans de nos régions</li>
-        <li><img src="https://placehold.co/24x24" alt=""> Des matières qui durent</li>
-        <li><img src="https://placehold.co/24x24" alt=""> Liens préservés avec les artisans</li>
+        <li><img src="https://placehold.co/24x24" alt=""> <?= htmlspecialchars(t("accueil_fait_main")) ?></li>
+        <li><img src="https://placehold.co/24x24" alt=""> <?= htmlspecialchars(t("accueil_regions")) ?></li>
+        <li><img src="https://placehold.co/24x24" alt=""> <?= htmlspecialchars(t("accueil_matieres")) ?></li>
+        <li><img src="https://placehold.co/24x24" alt=""> <?= htmlspecialchars(t("accueil_liens")) ?></li>
       </ul>
     </section>
 
     <!-- Univers / catégories -->
     <section class="univers">
       <div class="entete-section">
-        <p class="rubrique">À chaque matière, une émotion</p>
-        <h2>Entrez dans nos univers</h2>
-        <a href="#" class="voir-plus">Tous les objets ↗</a>
+        <p class="rubrique"><?= htmlspecialchars(t("accueil_univers_rubrique")) ?></p>
+        <h2><?= htmlspecialchars(t("accueil_univers_titre")) ?></h2>
+        <a href="#" class="voir-plus"><?= htmlspecialchars(t("accueil_tous_objets")) ?></a>
       </div>
       <div class="grille">
         <article class="categorie">
-          <img src="https://placehold.co/400x300?text=Univers" alt="Pièces en céramique">
-          <h3><a href="#">Terre &amp; céramique ↗</a></h3>
-          <p>Des pièces à vivre, chaque jour</p>
+          <img src="https://placehold.co/400x300?text=Univers" alt="<?= htmlspecialchars(t("accueil_alt_ceramique")) ?>">
+          <h3><a href="#"><?= htmlspecialchars(t("accueil_ceramique")) ?></a></h3>
+          <p><?= htmlspecialchars(t("accueil_ceramique_txt")) ?></p>
         </article>
         <article class="categorie">
-          <img src="https://placehold.co/400x300?text=Univers" alt="Objets en bois et vannerie">
-          <h3><a href="#">Bois &amp; vannerie ↗</a></h3>
-          <p>La nature, entre vos mains</p>
+          <img src="https://placehold.co/400x300?text=Univers" alt="<?= htmlspecialchars(t("accueil_alt_bois")) ?>">
+          <h3><a href="#"><?= htmlspecialchars(t("accueil_bois")) ?></a></h3>
+          <p><?= htmlspecialchars(t("accueil_bois_txt")) ?></p>
         </article>
         <article class="categorie">
-          <img src="https://placehold.co/400x300?text=Univers" alt="Tissus en lin">
-          <h3><a href="#">Lin &amp; textile ↗</a></h3>
-          <p>La douceur des belles fibres</p>
+          <img src="https://placehold.co/400x300?text=Univers" alt="<?= htmlspecialchars(t("accueil_alt_textile")) ?>">
+          <h3><a href="#"><?= htmlspecialchars(t("accueil_textile")) ?></a></h3>
+          <p><?= htmlspecialchars(t("accueil_textile_txt")) ?></p>
         </article>
       </div>
     </section>
