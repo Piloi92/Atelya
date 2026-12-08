@@ -5,7 +5,7 @@
   <p class="erreur"><?= htmlspecialchars($erreur) ?></p>
 <?php endif; ?>
 
-<form method="post"
+<form method="post" class="form-admin"
       action="index.php?cible=admin_faq&fonction=<?= $modification ? "modifier&id=" . (int) $id : "ajouter" ?>">
   <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrf) ?>">
 
