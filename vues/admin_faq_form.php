@@ -1,11 +1,12 @@
 <?php /* Variables : $titre, $faq, $erreur, $csrf, $modification, $id. */ ?>
+<?php require __DIR__ . "/entete.php"; ?>
 <h1><?= htmlspecialchars($titre) ?></h1>
 
 <?php if ($erreur !== ""): ?>
   <p class="erreur"><?= htmlspecialchars($erreur) ?></p>
 <?php endif; ?>
 
-<form method="post"
+<form method="post" class="form-admin"
       action="index.php?cible=admin_faq&fonction=<?= $modification ? "modifier&id=" . (int) $id : "ajouter" ?>">
   <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrf) ?>">
 
@@ -23,3 +24,5 @@
   <button type="submit"><?= $modification ? "Enregistrer" : "Ajouter" ?></button>
   <a href="index.php?cible=admin_faq&fonction=liste">Annuler</a>
 </form>
+
+<?php require __DIR__ . "/pied.php"; ?>

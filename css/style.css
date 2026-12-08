@@ -208,6 +208,30 @@ font-family: "Cormorant Garamond", serif;
   display: block;
   margin-bottom: 16px;
 }
+.form-admin input[type="text"],
+.form-admin input[type="number"] {
+  width: 100%;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.table-admin {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+.table-admin th,
+.table-admin td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 2px solid var(--bordure);
+}
+
+.table-admin th {
+  color: var(--brun);
+}
 
 /* ===== Carte ===== */
 #carte {
@@ -319,6 +343,7 @@ font-family: "Cormorant Garamond", serif;
     padding-top: 0;
   }
 }
+<<<<<<< HEAD
 
 /* ===== Connexion / Inscription ===== */
 /* Toutes les classes de cette section commencent par "auth-" (authentification)
@@ -637,3 +662,5 @@ font-family: "Cormorant Garamond", serif;
   }
 }
 /* ===== Fin Connexion / Inscription ===== */
+=======
+>>>>>>> 60d77cec77f82b9fa061a4e0265b0e16eb33e9e5

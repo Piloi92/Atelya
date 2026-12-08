@@ -1,4 +1,5 @@
-<?php /* Variables : $titre, $questions, $succes. Ajouter ici le header/footer commun du site. */ ?>
+<?php /* Variables : $titre, $questions, $succes. */ ?>
+<?php require __DIR__ . "/entete.php"; ?>
 <h1><?= htmlspecialchars($titre) ?></h1>
 
 <?php if ($succes !== ""): ?>
@@ -34,3 +35,5 @@
     </tbody>
   </table>
 <?php endif; ?>
+
+<?php require __DIR__ . "/pied.php"; ?>
