@@ -1,5 +1,6 @@
 <?php /* Variables : $titre, $questions, $succes. */ ?>
 <?php require __DIR__ . "/entete.php"; ?>
+<?php $actif = "faq"; require __DIR__ . "/admin_menu.php"; ?>
 <h1><?= htmlspecialchars($titre) ?></h1>
 
 <?php if ($succes !== ""): ?>

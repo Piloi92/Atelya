@@ -173,7 +173,7 @@ require __DIR__ . "/entete.php";
 
       <div class="auth-case">
         <input type="checkbox" id="cgu" name="cgu" aria-describedby="erreur-cgu" required>
-        <label for="cgu">J'accepte les conditions générales d'utilisation et la politique de confidentialité. *</label>
+        <label for="cgu">J'accepte les <a href="index.php?cible=cgu" target="_blank">conditions générales d'utilisation</a> et la politique de confidentialité. *</label>
       </div>
       <?php erreurChamp($erreurs, "cgu"); ?>
 

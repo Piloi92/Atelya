@@ -9,7 +9,54 @@ INSERT INTO faq (question, reponse, ordre_affichage) VALUES
   ('Comment devenir artisan partenaire ?', 'Contactez-nous via la page Contact en présentant votre savoir-faire.', 3);
 
 -- Mentions légales (TACHE-22) : une seule ligne
-INSERT INTO mentions_legales (contenu) VALUES ('Texte provisoire des mentions légales.');
+-- Format du texte : "## " = titre de section, "- " = élément de liste, autre ligne = paragraphe
+INSERT INTO mentions_legales (contenu) VALUES ('## Éditeur du site
+Atelya est un projet étudiant réalisé dans le cadre de l''APP Informatique de l''ISEP (Institut supérieur d''électronique de Paris).
+Responsable de la publication : [à compléter]
+Adresse : [à compléter]
+Contact : bonjour@atelya.fr
+## Hébergeur
+Nom de l''hébergeur : [à compléter]
+Adresse : [à compléter]
+## Propriété intellectuelle
+Les textes, photographies, logos et créations présentés sur Atelya sont protégés par le droit d''auteur. Toute reproduction sans l''accord de leur auteur est interdite.
+Les photographies des créations restent la propriété des artisans qui les publient.
+## Responsabilité
+Les artisans sont responsables des fiches produits et des ateliers qu''ils publient. Atelya vérifie les informations avec soin mais ne peut pas garantir qu''elles sont complètes et toujours à jour.
+Atelya n''est pas responsable du contenu des sites externes vers lesquels pointent des liens.
+## Données personnelles
+Atelya collecte seulement les données utiles au fonctionnement du site :
+- nom, prénom, adresse e-mail et mot de passe (stocké chiffré) pour tous les comptes ;
+- téléphone, adresse de l''atelier et numéro SIRET pour les comptes artisans.
+Ces données ne sont ni vendues ni cédées. Conformément au RGPD, vous pouvez y accéder, les corriger ou demander leur suppression en écrivant à bonjour@atelya.fr.
+## Cookies
+Le site utilise seulement un cookie de session, nécessaire pour rester connecté et pour retenir la langue choisie. Aucun cookie publicitaire n''est déposé.');
+
+-- CGU : chaque publication est une nouvelle ligne (version). La plus récente est affichée.
+INSERT INTO cgu (version, contenu) VALUES ('1.0', '## Objet
+Atelya met en relation des clients et des artisans pour l''achat d''objets faits main et la réservation d''ateliers. Utiliser le site implique d''accepter les présentes conditions.
+## Création et gestion des comptes
+Deux types de comptes existent : client et artisan. Les informations fournies à l''inscription doivent être exactes.
+Le compte artisan demande en plus le nom de l''atelier, son adresse et un numéro SIRET valide.
+Vous êtes responsable de la confidentialité de votre mot de passe. En cas d''oubli, utilisez la page « Mot de passe oublié ».
+## Engagements des artisans
+- Publier des créations réellement faites main.
+- Tenir à jour les prix, les stocks, les dates et le nombre de places des ateliers.
+- Prévenir les inscrits et l''équipe Atelya avant d''annuler un atelier déjà réservé.
+## Engagements des clients
+- Respecter les horaires et les règles de l''atelier réservé.
+- Annuler une réservation au moins 48 heures avant l''atelier.
+## Règles de bonne conduite
+- Rester courtois et bienveillant.
+- Ne pas publier les coordonnées privées d''une autre personne.
+- Ne jamais partager de mot de passe ni d''informations bancaires dans les messages.
+- Signaler tout contenu inapproprié à l''équipe Atelya.
+## Modération et suspension
+L''équipe Atelya peut retirer un contenu ou suspendre un compte qui ne respecte pas ces conditions.
+## Données personnelles
+Le traitement de vos données est décrit dans les mentions légales, rubrique « Données personnelles ».
+## Modification des conditions
+Ces conditions peuvent évoluer. Le numéro de version et la date de mise à jour figurent en haut de cette page. La version en vigueur est celle affichée au moment de votre visite.');
 
 -- Artisans (carte, TACHE-34)
 INSERT INTO utilisateur (nom, prenom, email, mot_de_passe, role, description_atelier, ville, latitude, longitude) VALUES

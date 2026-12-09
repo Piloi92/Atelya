@@ -37,7 +37,7 @@
 
     <p class="copyright">© 2026 Atelya — <?= htmlspecialchars(t("pied_copyright")) ?></p>
     <p class="legal">
-      <a href="#"><?= htmlspecialchars(t("pied_mentions")) ?></a> · <a href="#"><?= htmlspecialchars(t("pied_confidentialite")) ?></a> · <a href="#"><?= htmlspecialchars(t("pied_cgu")) ?></a>
+      <a href="index.php?cible=mentions"><?= htmlspecialchars(t("pied_mentions")) ?></a> · <a href="#"><?= htmlspecialchars(t("pied_confidentialite")) ?></a> · <a href="index.php?cible=cgu"><?= htmlspecialchars(t("pied_cgu")) ?></a>
     </p>
   </footer>
 
