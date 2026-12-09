@@ -19,10 +19,11 @@ if ($langue === null) {
 
 // 3. On charge le bon fichier de traduction
 $traductions = require __DIR__ . "/lang/" . $langue . ".php";
+$francais = require __DIR__ . "/lang/fr.php"; // secours si une clé manque en anglais
 
 // La fonction qui renvoie un texte traduit à partir de sa clé
 function t(string $cle): string
 {
-    global $traductions;
-    return $traductions[$cle] ?? $cle;
+    global $traductions, $francais;
+    return $traductions[$cle] ?? $francais[$cle] ?? $cle;
 }
