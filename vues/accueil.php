@@ -105,11 +105,11 @@
           <article class="atelier">
             <img src="https://placehold.co/400x260?text=Atelier" alt="<?= htmlspecialchars($evenement["titre"]) ?>">
             <p class="theme"><?= htmlspecialchars(ucfirst($evenement["type"])) ?>
-              <span class="tarif"><?= number_format((float) $evenement["prix"], 2, ",", " ") ?> € / pers.</span></p>
+              <span class="tarif"><?= number_format((float) $evenement["prix"], 2, ",", " ") ?> € <?= htmlspecialchars(t("accueil_par_personne")) ?></span></p>
             <h3><?= htmlspecialchars($evenement["titre"]) ?></h3>
-            <p><?= htmlspecialchars($evenement["ville"]) ?> · Atelier <?= htmlspecialchars($evenement["nom_artisan"]) ?><br>
-              <time datetime="<?= date("Y-m-d\TH:i", strtotime($evenement["date_evenement"])) ?>"><?= date("d/m/Y à H\hi", strtotime($evenement["date_evenement"])) ?></time></p>
-            <p><?= (int) $evenement["nb_places"] ?> places · <a href="#">Découvrir ↗</a></p>
+            <p><?= htmlspecialchars($evenement["ville"]) ?> · <?= htmlspecialchars(t("accueil_atelier_de")) ?> <?= htmlspecialchars($evenement["nom_artisan"]) ?><br>
+              <time datetime="<?= date(t("accueil_format_date"), strtotime($evenement["date_evenement"])) ?></time></p>
+            <p><p><?= (int) $evenement["nb_places"] ?> <?= htmlspecialchars(t("accueil_places")) ?> · <a href="#"><?= htmlspecialchars(t("accueil_decouvrir")) ?></a></p></a></p>
           </article>
         <?php endforeach; ?>
       </div>

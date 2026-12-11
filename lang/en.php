@@ -77,6 +77,11 @@ return [
     "accueil_ateliers_titre"    => "The joy of making, together",
     "accueil_tous_ateliers"     => "All workshops ↗",
     "accueil_voir_carte"        => "See workshops on the map",
+    "accueil_par_personne"  => "/ person",
+    "accueil_atelier_de"    => "Studio",
+    "accueil_format_date"   => 'm/d/Y \a\t g:i A',   // format de date() : \a\t = le mot at
+    "accueil_places"        => "spots",
+    "accueil_decouvrir"     => "Discover ↗",
 
     // Accueil : étapes
     "accueil_etapes_rubrique" => "Your next escape",
