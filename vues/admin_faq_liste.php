@@ -12,6 +12,7 @@
 <?php if (empty($questions)): ?>
   <p>Aucune question pour le moment.</p>
 <?php else: ?>
+  <div class="table-defilement">
   <table class="table-admin">
     <thead>
       <tr><th>Ordre</th><th>Question</th><th>Réponse</th><th>Actions</th></tr>
@@ -35,6 +36,7 @@
     <?php endforeach; ?>
     </tbody>
   </table>
+  </div>
 <?php endif; ?>
 
 <?php require __DIR__ . "/pied.php"; ?>
