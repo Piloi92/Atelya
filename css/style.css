@@ -1272,6 +1272,119 @@ font-family: "Cormorant Garamond", serif;
 
 
 
+/* ===== Contact ===== */
+/* Le formulaire réutilise les classes "auth-" (champs, bouton, erreurs) de la section Connexion. */
+.contact-intro {
+  max-width: 760px;
+  margin-bottom: 24px;
+}
+
+.contact-intro h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 40px;
+  color: var(--brun);
+  margin: 4px 0 8px;
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: 2fr 1fr;   /* formulaire large à gauche, infos à droite */
+  gap: 32px;
+  align-items: start;
+  margin-bottom: 48px;
+}
+
+.contact-formulaire h2,
+.contact-encart h2 {
+  font-family: "Cormorant Garamond", serif;
+  color: var(--brun);
+  margin-top: 0;
+}
+
+.contact-ligne {
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* nom et e-mail côte à côte */
+  gap: 16px;
+}
+
+.contact-compteur {
+  font-size: 12px;
+  text-align: right;
+  margin: 4px 0 0;
+}
+
+/* Champ piège : sorti de l'écran (pas display:none, que certains robots repèrent) */
+.contact-piege {
+  position: absolute;
+  left: -9999px;
+}
+
+.contact-encart {
+  background-color: #f6efe5;
+  border-left: 4px solid var(--terracotta);
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+
+.contact-encart address {
+  font-style: normal;
+  line-height: 1.6;
+}
+
+.contact-encart a,
+.contact-message a,
+.contact .auth-case a {
+  color: var(--terracotta);
+}
+
+/* --- Administration : messages reçus --- */
+.contact-message {
+  border: 2px solid var(--bordure);
+  border-left: 6px solid var(--terracotta);   /* bord terracotta = à traiter */
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  background-color: #f6efe5;
+}
+
+.contact-message.contact-traite {
+  border-left-color: var(--vert);              /* bord vert = traité */
+  opacity: 0.75;
+}
+
+.contact-message h2 {
+  font-size: 18px;
+  margin: 0 0 4px;
+  color: var(--brun);
+}
+
+.contact-message header p {
+  font-size: 14px;
+  margin: 0;
+}
+
+.contact-etat {
+  font-weight: 600;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+@media (max-width: 768px) {
+  .contact,
+  .contact-ligne {
+    grid-template-columns: 1fr;   /* tout en une colonne sur téléphone */
+  }
+  .contact-intro h1 {
+    font-size: 32px;
+  }
+}
+/* ===== Fin Contact ===== */
+
+
 /* ===== Pied de page ===== */
 .pied-de-page {
   display: grid;
@@ -1358,3 +1471,75 @@ font-family: "Cormorant Garamond", serif;
     padding-top: 0;
   }
 }
+/* ===== Responsive (TACHE-26) ===== */
+
+/* Tableau du back office : défilement horizontal si l'écran est trop étroit */
+.table-defilement {
+  overflow-x: auto;
+}
+
+/* Tablette et téléphone */
+@media (max-width: 768px) {
+  .entete {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 16px;
+  }
+  .menu {
+    order: 3;
+    width: 100%;
+  }
+  .menu ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 18px;
+  }
+  .compte {
+    text-align: center;
+  }
+  .admin-menu {
+    flex-wrap: wrap;
+    gap: 8px 24px;
+  }
+  .table-admin {
+    min-width: 480px;
+  }
+  #carte {
+    height: 360px;
+  }
+}
+
+/* Petit téléphone */
+@media (max-width: 480px) {
+  body {
+    padding: 0 12px;
+  }
+  .logo img {
+    width: 120px;
+  }
+  .btn-contact {
+    display: block;
+    text-align: center;
+  }
+  .faq summary {
+    font-size: 18px;
+  }
+  .pied-de-page {
+    grid-template-columns: 1fr;
+    padding: 32px 16px 16px;
+  }
+  .auth-carte h1 {
+    font-size: 32px;
+  }
+  .auth-accroche {
+    font-size: 30px;
+  }
+  .page-legale h1 {
+    font-size: 28px;
+  }
+  .page-legale h2 {
+    font-size: 22px;
+  }
+}
+/* ===== Fin Responsive ===== */
