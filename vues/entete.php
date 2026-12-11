@@ -49,6 +49,9 @@
   <p class="compte">
 <?php if (isset($_SESSION["utilisateur"])): ?>
     <?= htmlspecialchars(str_replace("{prenom}", $_SESSION["utilisateur"]["prenom"], t("entete_compte_bonjour"))) ?> ·
+<?php if (in_array($_SESSION["utilisateur"]["role"], ["artisan", "admin"], true)): ?>
+    <a href="index.php?cible=mes_ateliers"><?= htmlspecialchars(t("entete_compte_mes_ateliers")) ?></a> ·
+<?php endif; ?>
 <?php if ($_SESSION["utilisateur"]["role"] === "admin"): ?>
     <a href="index.php?cible=admin_faq"><?= htmlspecialchars(t("entete_compte_admin")) ?></a> ·
 <?php endif; ?>

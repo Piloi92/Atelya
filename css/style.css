@@ -1385,6 +1385,58 @@ font-family: "Cormorant Garamond", serif;
 /* ===== Fin Contact ===== */
 
 
+/* ===== Gestion des ateliers (TACHE-32) ===== */
+.gestion-ateliers { padding: 32px 0 64px; }
+
+.gestion-ateliers h1 { color: var(--brun); }
+
+.gestion-ateliers .erreur ul { margin: 0; padding-left: 18px; }
+
+.actions-ateliers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+}
+
+.actions-ateliers a,
+.actions-ateliers button {
+  color: var(--brun);
+  font: inherit;
+}
+
+.form-suppression { display: inline; }
+
+.form-suppression button {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--terracotta);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.form-atelier { max-width: 640px; }
+
+.form-atelier select,
+.form-atelier input[type="datetime-local"] {
+  display: block;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.form-atelier fieldset {
+  border: 1px solid var(--bordure);
+  margin: 0 0 16px;
+  padding: 12px 16px;
+}
+
+.form-atelier .aide { font-size: 0.9em; margin-top: 0; }
+
+.form-atelier button { margin-right: 12px; }
+/* ===== Fin Gestion des ateliers ===== */
+
+
 /* ===== Pied de page ===== */
 .pied-de-page {
   display: grid;
