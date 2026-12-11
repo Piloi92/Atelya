@@ -77,6 +77,11 @@ return [
     "accueil_ateliers_titre"    => "Le plaisir de faire, ensemble",
     "accueil_tous_ateliers"     => "Tous les ateliers ↗",
     "accueil_voir_carte"        => "Voir les ateliers sur la carte",
+    "accueil_par_personne"  => "/ pers.",
+    "accueil_atelier_de"    => "Atelier",
+    "accueil_format_date"   => 'd/m/Y à H\hi',   // format de date() : \h = la lettre h
+    "accueil_places"        => "places",
+    "accueil_decouvrir"     => "Découvrir ↗",
 
     // Accueil : étapes
     "accueil_etapes_rubrique" => "Votre prochaine parenthèse",
