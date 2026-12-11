@@ -10,7 +10,7 @@ $fonction = $_GET["fonction"] ?? "liste";
 switch ($fonction) {
     case "liste":
         $questions = listeFaq();
-        $titre = "Questions fréquentes";
+        $titre = t("faq_titre");
         require __DIR__ . "/../vues/faq.php";
         break;
 

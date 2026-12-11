@@ -123,4 +123,15 @@ return [
     "accueil_news_mention_1"  => "By signing up, you accept our",
     "accueil_news_mention_lien" => "privacy policy",
     "accueil_news_mention_2"  => "Unsubscribe at any time.",
+
+    // FAQ
+    "faq_titre"             => "Frequently asked questions",
+    "faq_vide"              => "No questions yet.",
+
+    // Carte
+    "carte_titre"           => "Map of artisans and events",
+    "carte_artisans"        => "Artisans",
+    "carte_evenements"      => "Events",
+    "carte_le"              => "on",
+    "carte_locale"          => "en-US",   // format de date pour toLocaleDateString() en JavaScript
 ];

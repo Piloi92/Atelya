@@ -5,5 +5,5 @@ require_once __DIR__ . "/../modeles/carte.php";
 
 $artisans = listeArtisansCarte();
 $evenements = listeEvenementsCarte();
-$titre = "Carte des artisans et événements";
+$titre = t("carte_titre");
 require __DIR__ . "/../vues/carte.php";

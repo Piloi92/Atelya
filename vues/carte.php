@@ -9,8 +9,8 @@
 <div id="carte"></div>
 
 <p class="legende-carte">
-  <span class="pastille pastille-artisan"></span> Artisans
-  <span class="pastille pastille-evenement"></span> Événements
+  <span class="pastille pastille-artisan"></span> <?= htmlspecialchars(t("carte_artisans")) ?>
+  <span class="pastille pastille-evenement"></span> <?= htmlspecialchars(t("carte_evenements")) ?>
 </p>
 
 <script>
@@ -24,6 +24,8 @@
     // 3. Les données envoyées par PHP (json_encode transforme le tableau PHP en tableau JS)
   const artisans = <?= json_encode($artisans, JSON_HEX_TAG) ?>;
   const evenements = <?= json_encode($evenements, JSON_HEX_TAG) ?>;
+  const motLe = <?= json_encode(t("carte_le"), JSON_HEX_TAG) ?>;
+  const locale = <?= json_encode(t("carte_locale"), JSON_HEX_TAG) ?>;
     // 4. Un marqueur par artisan
    for (const artisan of artisans) {
     const texte = document.createElement("p");
@@ -33,7 +35,7 @@
     // 5. Un rond terracotta par événement
   for (const evenement of evenements) {
     const texte = document.createElement("p");
-    texte.textContent = evenement.titre + " – " + evenement.ville + " – le " + new Date(evenement.date_evenement).toLocaleDateString("fr-FR") + " – " + evenement.prix + " €";
+    texte.textContent = evenement.titre + " – " + evenement.ville + " – " + motLe + " " + new Date(evenement.date_evenement).toLocaleDateString(locale) + " – " + evenement.prix + " €";
     L.circleMarker([evenement.latitude, evenement.longitude], { color: "#fff", weight: 2, fillColor: "#a8432a", fillOpacity: 0.9, radius: 9 }).addTo(carte).bindPopup(texte);
   }
 </script>

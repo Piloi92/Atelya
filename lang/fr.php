@@ -332,4 +332,15 @@ return [
     "cgu_intro"                 => "Ces conditions encadrent l'utilisation du site Atelya par les visiteurs, les clients et les artisans.",
     "mentions_titre"            => "Mentions légales",
     "mentions_intro"            => "Informations prévues par la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique.",
+
+    // FAQ
+    "faq_titre"             => "Questions fréquentes",
+    "faq_vide"              => "Aucune question pour le moment.",
+
+    // Carte
+    "carte_titre"           => "Carte des artisans et événements",
+    "carte_artisans"        => "Artisans",
+    "carte_evenements"      => "Événements",
+    "carte_le"              => "le",
+    "carte_locale"          => "fr-FR",   // format de date pour toLocaleDateString() en JavaScript
 ];

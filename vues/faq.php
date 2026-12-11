@@ -2,7 +2,7 @@
 <h1><?= htmlspecialchars($titre) ?></h1>
 
 <?php if ($questions === []): ?>
-  <p>Aucune question pour le moment.</p>
+  <p><?= htmlspecialchars(t("faq_vide")) ?></p>
 <?php else: ?>
   <section class="faq">
   <?php foreach ($questions as $q): ?>
