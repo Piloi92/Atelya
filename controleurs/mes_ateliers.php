@@ -72,7 +72,7 @@ switch ($fonction) {
             }
             // La base renvoie "2027-01-16 10:00:00", le champ datetime-local attend "2027-01-16T10:00"
             $existant["date_evenement"] = date("Y-m-d\TH:i", strtotime($existant["date_evenement"]));
-            $evenement = array_map(fn($valeur) => (string) $valeur, $existant);
+            foreach ($existant as $cle => $valeur) { $evenement[$cle] = (string) $valeur; }
         }
 
         if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -179,11 +179,12 @@ function verifierEvenement(array $e, int $inscritsActuels): array
         $erreurs[] = t("mes_ateliers_err_type");
     }
 
-    // Date : format du champ datetime-local ("2027-01-16T10:00"), et dans le futur
-    $date = DateTime::createFromFormat("Y-m-d\TH:i", $e["date_evenement"]);
-    if ($e["date_evenement"] !== "" && ($date === false || $date->format("Y-m-d\TH:i") !== $e["date_evenement"])) {
+    // Date : strtotime() transforme "2027-01-16T10:00" en nombre de secondes (false si la date est fausse).
+    // On la compare à time(), le moment présent : elle doit être dans le futur.
+    $timestamp = strtotime($e["date_evenement"]);
+    if ($e["date_evenement"] !== "" && $timestamp === false) {
         $erreurs[] = t("mes_ateliers_err_date");
-    } elseif ($date !== false && $date <= new DateTime()) {
+    } elseif ($timestamp !== false && $timestamp <= time()) {
         $erreurs[] = t("mes_ateliers_err_date_passee");
     }
 
