@@ -51,12 +51,10 @@ function decouperTexteLegal(string $texte): array
     return $sections;
 }
 
-// "2026-12-09 17:41:00" -> "9 décembre 2026"
-function dateEnFrancais(string $dateSql): string
+// "2026-12-09 17:41:00" -> "9 décembre 2026" (le nom du mois vient de t("legal_mois_12"))
+function dateLisible(string $dateSql): string
 {
-    $mois = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
-             "août", "septembre", "octobre", "novembre", "décembre"];
     $horodatage = strtotime($dateSql);
-    $numeroMois = (int) date("n", $horodatage);   // 1 à 12
-    return date("j", $horodatage) . " " . $mois[$numeroMois - 1] . " " . date("Y", $horodatage);
+    $numeroMois = date("n", $horodatage);   // "1" à "12"
+    return date("j", $horodatage) . " " . t("legal_mois_" . $numeroMois) . " " . date("Y", $horodatage);
 }

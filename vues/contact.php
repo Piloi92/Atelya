@@ -1,5 +1,6 @@
 <?php
-/* Page Contact. Variables : $titre, $champs, $erreurs, $envoye, $sujets, $messageMax, $csrf. */
+/* Page Contact. Variables : $titre, $champs, $erreurs, $envoye, $sujets, $messageMax, $csrf.
+   $sujets contient des codes ("compte", "autre"…) ; le texte affiché vient de t("contact_sujet_" . code). */
 
 // Affiche l'erreur d'un champ sous ce champ (si elle existe).
 function erreurContact(array $erreurs, string $champ): void
@@ -17,33 +18,33 @@ function invalide(array $erreurs, string $champ): string
 
 require __DIR__ . "/entete.php";
 ?>
-<nav class="fil-ariane" aria-label="Fil d'Ariane">
+<nav class="fil-ariane" aria-label="<?= htmlspecialchars(t("contact_fil_aria")) ?>">
   <ol>
-    <li><a href="index.php">Accueil</a></li>
+    <li><a href="index.php"><?= htmlspecialchars(t("contact_fil_accueil")) ?></a></li>
     <li aria-current="page"><?= htmlspecialchars($titre) ?></li>
   </ol>
 </nav>
 
 <header class="contact-intro">
-  <p class="page-legale-rubrique">À votre écoute</p>
-  <h1>Et si on en parlait ?</h1>
-  <p>Une question sur une création, un événement ou votre compte ? L'équipe Atelya vous répond sous 48 h ouvrées.</p>
+  <p class="page-legale-rubrique"><?= htmlspecialchars(t("contact_rubrique")) ?></p>
+  <h1><?= htmlspecialchars(t("contact_h1")) ?></h1>
+  <p><?= htmlspecialchars(t("contact_intro")) ?></p>
 </header>
 
 <div class="contact">
   <section class="auth-carte contact-formulaire">
 <?php if ($envoye): ?>
-    <h2>Merci, votre message est bien envoyé !</h2>
-    <p class="succes" role="status">Nous l'avons reçu. Nous vous répondrons à l'adresse e-mail indiquée.</p>
-    <p><a class="auth-lien" href="index.php?cible=contact">Envoyer un autre message</a></p>
+    <h2><?= htmlspecialchars(t("contact_merci")) ?></h2>
+    <p class="succes" role="status"><?= htmlspecialchars(t("contact_recu")) ?></p>
+    <p><a class="auth-lien" href="index.php?cible=contact"><?= htmlspecialchars(t("contact_autre_message")) ?></a></p>
 <?php else: ?>
-    <h2>Votre message</h2>
-    <p class="auth-note">Les champs marqués d'un * sont obligatoires.</p>
+    <h2><?= htmlspecialchars(t("contact_votre_message")) ?></h2>
+    <p class="auth-note"><?= htmlspecialchars(t("contact_obligatoires")) ?></p>
 
     <?php if (isset($erreurs["general"])): ?>
       <p class="erreur" role="alert"><?= htmlspecialchars($erreurs["general"]) ?></p>
     <?php elseif ($erreurs !== []): ?>
-      <p class="erreur" role="alert">Le message n'est pas parti : corrigez les champs indiqués.</p>
+      <p class="erreur" role="alert"><?= htmlspecialchars(t("contact_err_generale")) ?></p>
     <?php endif; ?>
 
     <form id="formulaire-contact" class="auth-formulaire" action="index.php?cible=contact" method="post" novalidate>
@@ -51,73 +52,76 @@ require __DIR__ . "/entete.php";
 
       <!-- Champ piège anti-robot : caché aux humains, les robots le remplissent -->
       <div class="contact-piege" aria-hidden="true">
-        <label for="site_web">Ne pas remplir ce champ</label>
+        <label for="site_web"><?= htmlspecialchars(t("contact_piege")) ?></label>
         <input type="text" id="site_web" name="site_web" tabindex="-1" autocomplete="off">
       </div>
 
       <div class="contact-ligne">
         <div class="auth-champ">
-          <label for="nom">Nom et prénom *</label>
+          <label for="nom"><?= htmlspecialchars(t("contact_nom")) ?></label>
           <input type="text" id="nom" name="nom" maxlength="100" autocomplete="name" required
                  value="<?= htmlspecialchars($champs["nom"]) ?>"<?= invalide($erreurs, "nom") ?>>
           <?php erreurContact($erreurs, "nom"); ?>
         </div>
 
         <div class="auth-champ">
-          <label for="email">Adresse e-mail *</label>
+          <label for="email"><?= htmlspecialchars(t("contact_email")) ?></label>
           <input type="email" id="email" name="email" maxlength="100" autocomplete="email" required
-                 placeholder="vous@exemple.fr"
+                 placeholder="<?= htmlspecialchars(t("contact_email_placeholder")) ?>"
                  value="<?= htmlspecialchars($champs["email"]) ?>"<?= invalide($erreurs, "email") ?>>
           <?php erreurContact($erreurs, "email"); ?>
         </div>
       </div>
 
       <div class="auth-champ">
-        <label for="sujet">Sujet *</label>
+        <label for="sujet"><?= htmlspecialchars(t("contact_sujet")) ?></label>
         <select id="sujet" name="sujet" required<?= invalide($erreurs, "sujet") ?>>
-          <option value="">Choisir un sujet</option>
+          <option value=""><?= htmlspecialchars(t("contact_sujet_choisir")) ?></option>
 <?php foreach ($sujets as $sujet): ?>
-          <option<?= $champs["sujet"] === $sujet ? " selected" : "" ?>><?= htmlspecialchars($sujet) ?></option>
+          <option value="<?= $sujet ?>"<?= $champs["sujet"] === $sujet ? " selected" : "" ?>><?= htmlspecialchars(t("contact_sujet_" . $sujet)) ?></option>
 <?php endforeach; ?>
         </select>
         <?php erreurContact($erreurs, "sujet"); ?>
       </div>
 
       <div class="auth-champ">
-        <label for="message">Message *</label>
+        <label for="message"><?= htmlspecialchars(t("contact_message")) ?></label>
         <textarea id="message" name="message" rows="7" maxlength="<?= $messageMax ?>" required
                   aria-describedby="compteur-message"<?= invalide($erreurs, "message") ?>><?= htmlspecialchars($champs["message"]) ?></textarea>
-        <p class="contact-compteur" id="compteur-message"><?= mb_strlen($champs["message"]) ?> / <?= $messageMax ?> caractères</p>
+        <p class="contact-compteur" id="compteur-message"><?= htmlspecialchars(str_replace(["{nombre}", "{max}"], [(string) mb_strlen($champs["message"]), (string) $messageMax], t("contact_compteur"))) ?></p>
         <?php erreurContact($erreurs, "message"); ?>
       </div>
 
       <div class="auth-case">
         <input type="checkbox" id="consentement" name="consentement" required<?= invalide($erreurs, "consentement") ?>>
-        <label for="consentement">J'accepte que mes données soient utilisées pour traiter ma demande (voir les <a href="index.php?cible=mentions" target="_blank">mentions légales</a>). *</label>
+        <label for="consentement"><?= htmlspecialchars(t("contact_consentement_1")) ?> <a href="index.php?cible=mentions" target="_blank"><?= htmlspecialchars(t("contact_consentement_lien")) ?></a><?= htmlspecialchars(t("contact_consentement_2")) ?></label>
       </div>
       <?php erreurContact($erreurs, "consentement"); ?>
 
-      <button type="submit" class="auth-bouton">Envoyer mon message</button>
+      <button type="submit" class="auth-bouton"><?= htmlspecialchars(t("contact_bouton")) ?></button>
     </form>
 <?php endif; ?>
   </section>
 
   <aside class="contact-infos">
     <section class="contact-encart">
-      <h2>Avant d'écrire</h2>
-      <p>La plupart des réponses sont déjà dans nos <a href="index.php?cible=faq">questions fréquentes</a>.</p>
-      <p>Une question sur une création ? Le plus rapide est d'écrire directement à son artisan.</p>
+      <h2><?= htmlspecialchars(t("contact_avant_titre")) ?></h2>
+      <p><?= htmlspecialchars(t("contact_avant_faq_1")) ?> <a href="index.php?cible=faq"><?= htmlspecialchars(t("contact_avant_faq_lien")) ?></a>.</p>
+      <p><?= htmlspecialchars(t("contact_avant_artisan")) ?></p>
     </section>
     <section class="contact-encart">
       <h2>Atelya</h2>
       <address>
-        Projet étudiant ISEP<br>
+        <?= htmlspecialchars(t("contact_adresse")) ?><br>
         <a href="mailto:bonjour@atelya.fr">bonjour@atelya.fr</a>
       </address>
-      <p class="auth-note">Réponse sous 48 h ouvrées, du lundi au vendredi.</p>
+      <p class="auth-note"><?= htmlspecialchars(t("contact_delai")) ?></p>
     </section>
   </aside>
 </div>
 
+<?php $clesJs = ["contact_compteur", "contact_err_obligatoire", "contact_err_email",
+                 "contact_err_message_court", "contact_err_consentement"];
+      require __DIR__ . "/textes_js.php"; ?>
 <script src="js/contact.js" defer></script>
 <?php require __DIR__ . "/pied.php"; ?>

@@ -2,6 +2,15 @@
 // Il rend les formulaires plus agréables, mais le PHP revérifie toujours tout :
 // sans JavaScript, les pages marchent quand même.
 
+// Textes traduits (FR/EN) écrits par le PHP dans la balise <script id="textes-js"> (vues/textes_js.php).
+// TEXTES.compte_voir donne par exemple "Voir" en français et "Show" en anglais.
+const TEXTES = lireTextes();
+
+function lireTextes() {
+  const bloc = document.getElementById("textes-js");
+  return bloc === null ? {} : JSON.parse(bloc.textContent);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   activerBoutonsVoir();
   activerForceMotDePasse();
@@ -21,7 +30,7 @@ function activerBoutonsVoir() {
     bouton.addEventListener("click", function () {
       const estCache = champ.type === "password";
       champ.type = estCache ? "text" : "password";
-      bouton.textContent = estCache ? "Masquer" : "Voir";
+      bouton.textContent = estCache ? TEXTES.compte_masquer : TEXTES.compte_voir;
       bouton.setAttribute("aria-pressed", estCache ? "true" : "false");
     });
   });
@@ -37,11 +46,13 @@ function activerForceMotDePasse() {
 
   champ.addEventListener("input", function () {
     const points = calculerForce(champ.value);
-    const niveaux = ["", "Faible", "Faible", "Moyen", "Bon", "Très bon"];
+    const niveaux = ["", TEXTES.compte_force_faible, TEXTES.compte_force_faible, TEXTES.compte_force_moyen,
+                     TEXTES.compte_force_bon, TEXTES.compte_force_tres_bon];
 
     barre.style.width = (points * 20) + "%";          // 5 points = 100 %
     barre.dataset.niveau = points;                     // la couleur est gérée dans le CSS
-    texte.textContent = champ.value === "" ? "" : "Robustesse : " + niveaux[points];
+    // "Robustesse : {niveau}" -> on remplace {niveau} par le mot du niveau
+    texte.textContent = champ.value === "" ? "" : TEXTES.compte_force.replace("{niveau}", niveaux[points]);
   });
 }
 
@@ -65,7 +76,7 @@ function activerConfirmation() {
 
   confirmation.addEventListener("input", function () {
     if (confirmation.value !== "" && confirmation.value !== motDePasse.value) {
-      afficherErreur(confirmation, "Les deux mots de passe ne sont pas identiques.");
+      afficherErreur(confirmation, TEXTES.compte_err_mdp_differents);
     } else {
       effacerErreur(confirmation);
     }
@@ -116,22 +127,22 @@ function activerVerificationAvantEnvoi() {
 // Retourne le message d'erreur d'un champ, ou "" s'il est correct.
 function messageErreur(champ, formulaire) {
   if (champ.type === "checkbox") {
-    return champ.checked ? "" : "Vous devez accepter les conditions d'utilisation.";
+    return champ.checked ? "" : TEXTES.inscription_err_cgu;
   }
   if (champ.value.trim() === "") {
-    return "Ce champ est obligatoire.";
+    return TEXTES.compte_err_obligatoire;
   }
   if (champ.type === "email" && !champ.validity.valid) {
-    return "Saisissez une adresse e-mail valide, par exemple vous@exemple.fr.";
+    return TEXTES.compte_err_email;
   }
   if (champ.id === "mot_de_passe" && champ.value.length < champ.minLength) {
-    return "Le mot de passe doit contenir au moins " + champ.minLength + " caractères.";
+    return TEXTES.compte_err_mdp_court.replace("{min}", champ.minLength);
   }
   if (champ.id === "confirmation" && champ.value !== formulaire.querySelector("#mot_de_passe").value) {
-    return "Les deux mots de passe ne sont pas identiques.";
+    return TEXTES.compte_err_mdp_differents;
   }
   if (champ.id === "siret" && champ.value.replace(/ /g, "").length !== 14) {
-    return "Le SIRET contient exactement 14 chiffres.";
+    return TEXTES.inscription_err_siret;
   }
   return "";
 }

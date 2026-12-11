@@ -1,6 +1,15 @@
 // Page Contact : compteur de caractères + vérification avant l'envoi.
 // Le PHP refait toutes les vérifications : le JavaScript sert seulement à aider l'utilisateur.
 
+// Textes traduits (FR/EN) écrits par le PHP dans la balise <script id="textes-js"> (vues/textes_js.php).
+// TEXTES.contact_err_obligatoire donne le message dans la langue choisie.
+const TEXTES = lireTextes();
+
+function lireTextes() {
+  const bloc = document.getElementById("textes-js");
+  return bloc === null ? {} : JSON.parse(bloc.textContent);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   const formulaire = document.getElementById("formulaire-contact");
   if (formulaire === null) {
@@ -10,14 +19,15 @@ document.addEventListener("DOMContentLoaded", function () {
   activerVerification(formulaire);
 });
 
-// Met à jour "12 / 2000 caractères" à chaque frappe.
+// Met à jour le compteur ("12 / 2000 caractères") à chaque frappe.
 function activerCompteur() {
   const zone = document.getElementById("message");
   const compteur = document.getElementById("compteur-message");
   const maximum = zone.getAttribute("maxlength");
 
   zone.addEventListener("input", function () {
-    compteur.textContent = zone.value.length + " / " + maximum + " caractères";
+    // "{nombre} / {max} caractères" -> on remplace les deux mots entre accolades
+    compteur.textContent = TEXTES.contact_compteur.replace("{nombre}", zone.value.length).replace("{max}", maximum);
   });
 }
 
@@ -51,16 +61,16 @@ function trouverErreur(champ) {
   const valeur = champ.value.trim();
 
   if (champ.type === "checkbox") {
-    return champ.checked ? "" : "Vous devez accepter l'utilisation de vos données pour traiter la demande.";
+    return champ.checked ? "" : TEXTES.contact_err_consentement;
   }
   if (valeur === "") {
-    return "Ce champ est obligatoire.";
+    return TEXTES.contact_err_obligatoire;
   }
   if (champ.type === "email" && !champ.checkValidity()) {
-    return "Indiquez une adresse e-mail valide, par exemple vous@exemple.fr.";
+    return TEXTES.contact_err_email;
   }
   if (champ.id === "message" && valeur.length < 10) {
-    return "Votre message doit faire au moins 10 caractères.";
+    return TEXTES.contact_err_message_court.replace("{min}", 10);
   }
   return "";
 }

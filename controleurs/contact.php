@@ -23,14 +23,9 @@ const CONTACT_MESSAGE_MAX = 2000;
 const CONTACT_DELAI_SECONDES = 60;
 
 // Sujets proposés dans la liste déroulante. On n'accepte que ceux-là.
-const CONTACT_SUJETS = [
-    "Réservation d'une création",
-    "Événement ou atelier",
-    "Mon compte",
-    "Devenir artisan partenaire",
-    "Signaler un contenu",
-    "Autre demande",
-];
+// Ce sont des codes : c'est le code qui est rangé en base (il ne change pas avec la langue).
+// Le texte affiché vient de lang/fr.php : t("contact_sujet_reservation"), t("contact_sujet_evenement")…
+const CONTACT_SUJETS = ["reservation", "evenement", "compte", "artisan", "signalement", "autre"];
 
 // Jeton anti-CSRF partagé avec les autres formulaires du site
 if (empty($_SESSION["csrf"])) {
@@ -49,7 +44,7 @@ switch ($fonction) {
         $messages = listeMessagesContact();
         $nbATraiter = nombreMessagesATraiter();
         $csrf = $_SESSION["csrf"];
-        $titre = "Messages reçus";
+        $titre = "Messages reçus";   // page admin : reste en français
         require __DIR__ . "/../vues/contact_admin.php";
         break;
 
@@ -72,8 +67,8 @@ switch ($fonction) {
 
     default:
         http_response_code(404);
-        $titre = "Page introuvable";
-        $message = "Cette fonction n'existe pas.";
+        $titre = t("erreur_introuvable_titre");
+        $message = t("erreur_fonction");
         require __DIR__ . "/../vues/erreur.php";
 }
 
@@ -106,13 +101,13 @@ function pageContact(): void
         ];
 
         if (!jetonValide()) {
-            $erreurs["general"] = "La page a expiré. Merci de réessayer.";
+            $erreurs["general"] = t("erreur_page_expiree");
         } elseif (($_POST["site_web"] ?? "") !== "") {
             // Champ piège invisible pour un humain : s'il est rempli, c'est un robot.
             // On fait comme si tout s'était bien passé, sans rien enregistrer.
             redirectionContact();
         } elseif (envoiTropRapide()) {
-            $erreurs["general"] = "Vous venez déjà d'envoyer un message. Patientez une minute avant d'en envoyer un autre.";
+            $erreurs["general"] = t("contact_err_rafale");
         } else {
             $erreurs = verifierMessageContact($champs);
         }
@@ -129,7 +124,7 @@ function pageContact(): void
     $sujets = CONTACT_SUJETS;
     $messageMax = CONTACT_MESSAGE_MAX;
     $csrf = $_SESSION["csrf"];
-    $titre = "Nous contacter";
+    $titre = t("contact_titre");
     require __DIR__ . "/../vues/contact.php";
 }
 
@@ -139,30 +134,30 @@ function verifierMessageContact(array $champs): array
     $erreurs = [];
 
     if (mb_strlen($champs["nom"]) < 2) {
-        $erreurs["nom"] = "Indiquez votre nom.";
+        $erreurs["nom"] = t("contact_err_nom");
     } elseif (mb_strlen($champs["nom"]) > CONTACT_NOM_MAX) {
-        $erreurs["nom"] = "Le nom ne doit pas dépasser " . CONTACT_NOM_MAX . " caractères.";
+        $erreurs["nom"] = str_replace("{max}", (string) CONTACT_NOM_MAX, t("contact_err_nom_long"));
     }
 
     if (filter_var($champs["email"], FILTER_VALIDATE_EMAIL) === false) {
-        $erreurs["email"] = "Indiquez une adresse e-mail valide, par exemple vous@exemple.fr.";
+        $erreurs["email"] = t("contact_err_email");
     } elseif (mb_strlen($champs["email"]) > CONTACT_EMAIL_MAX) {
-        $erreurs["email"] = "L'adresse e-mail est trop longue.";
+        $erreurs["email"] = t("contact_err_email_long");
     }
 
     if (!in_array($champs["sujet"], CONTACT_SUJETS, true)) {
-        $erreurs["sujet"] = "Choisissez un sujet dans la liste.";
+        $erreurs["sujet"] = t("contact_err_sujet");
     }
 
     $longueur = mb_strlen($champs["message"]);
     if ($longueur < CONTACT_MESSAGE_MIN) {
-        $erreurs["message"] = "Votre message doit faire au moins " . CONTACT_MESSAGE_MIN . " caractères.";
+        $erreurs["message"] = str_replace("{min}", (string) CONTACT_MESSAGE_MIN, t("contact_err_message_court"));
     } elseif ($longueur > CONTACT_MESSAGE_MAX) {
-        $erreurs["message"] = "Votre message ne doit pas dépasser " . CONTACT_MESSAGE_MAX . " caractères.";
+        $erreurs["message"] = str_replace("{max}", (string) CONTACT_MESSAGE_MAX, t("contact_err_message_long"));
     }
 
     if (!isset($_POST["consentement"])) {
-        $erreurs["consentement"] = "Vous devez accepter l'utilisation de vos données pour traiter la demande.";
+        $erreurs["consentement"] = t("contact_err_consentement");
     }
 
     return $erreurs;
@@ -188,12 +183,16 @@ function redirectionContact(): never
 // si l'e-mail ne part pas (cas de XAMPP sans serveur mail), on ne perd rien.
 function envoyerMailEquipe(array $champs): void
 {
-    $sujetMail = "Atelya - Contact : " . $champs["sujet"];
+    // E-mail destiné à l'équipe : toujours en français.
+    // $francais = textes de lang/fr.php, chargés par langue.php (même si le visiteur est en anglais).
+    global $francais;
+    $libelleSujet = $francais["contact_sujet_" . $champs["sujet"]];
+    $sujetMail = "Atelya - Contact : " . $libelleSujet;
 
     $corps = "Nouveau message reçu depuis le formulaire de contact.\n\n"
         . "Nom : " . $champs["nom"] . "\n"
         . "E-mail : " . $champs["email"] . "\n"
-        . "Sujet : " . $champs["sujet"] . "\n\n"
+        . "Sujet : " . $libelleSujet . "\n\n"
         . $champs["message"] . "\n\n"
         . "Tous les messages : index.php?cible=contact&fonction=messages";
 
@@ -221,8 +220,8 @@ function verifierAdmin(): void
 {
     if (($_SESSION["utilisateur"]["role"] ?? "") !== "admin") {
         http_response_code(403);
-        $titre = "Accès refusé";
-        $message = "Cette page est réservée aux administrateurs.";
+        $titre = t("erreur_acces_titre");
+        $message = t("erreur_acces_admin");
         global $langue;
         require __DIR__ . "/../vues/erreur.php";
         exit;

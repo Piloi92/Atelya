@@ -37,7 +37,7 @@
 
     <div class="outils">
       <a href="#" aria-label="Rechercher"><img src="https://placehold.co/24x24" alt=""></a>
-      <a href="index.php?cible=utilisateurs&amp;fonction=connexion" aria-label="Mon compte"><img src="https://placehold.co/24x24" alt=""></a>
+      <a href="index.php?cible=utilisateurs&amp;fonction=connexion" aria-label="<?= htmlspecialchars(t("entete_compte_aria")) ?>"><img src="https://placehold.co/24x24" alt=""></a>
       <a href="#" aria-label="Mes réservations (3)">
         <img src="https://placehold.co/24x24" alt="">
         <span class="compteur">3</span>
@@ -48,14 +48,14 @@
   <!-- Connexion : affiche qui est connecté, sinon les liens Connexion / Créer un compte -->
   <p class="compte">
 <?php if (isset($_SESSION["utilisateur"])): ?>
-    Bonjour <?= htmlspecialchars($_SESSION["utilisateur"]["prenom"]) ?> ·
+    <?= htmlspecialchars(str_replace("{prenom}", $_SESSION["utilisateur"]["prenom"], t("entete_compte_bonjour"))) ?> ·
 <?php if ($_SESSION["utilisateur"]["role"] === "admin"): ?>
-    <a href="index.php?cible=admin_faq">Administration</a> ·
+    <a href="index.php?cible=admin_faq"><?= htmlspecialchars(t("entete_compte_admin")) ?></a> ·
 <?php endif; ?>
-    <a href="index.php?cible=utilisateurs&amp;fonction=deconnexion&amp;csrf=<?= htmlspecialchars($_SESSION["csrf"] ?? "") ?>">Se déconnecter</a>
+    <a href="index.php?cible=utilisateurs&amp;fonction=deconnexion&amp;csrf=<?= htmlspecialchars($_SESSION["csrf"] ?? "") ?>"><?= htmlspecialchars(t("entete_compte_deconnexion")) ?></a>
 <?php else: ?>
-    <a href="index.php?cible=utilisateurs&amp;fonction=connexion">Connexion</a> /
-    <a href="index.php?cible=utilisateurs&amp;fonction=inscription">Créer un compte</a>
+    <a href="index.php?cible=utilisateurs&amp;fonction=connexion"><?= htmlspecialchars(t("entete_compte_connexion")) ?></a> /
+    <a href="index.php?cible=utilisateurs&amp;fonction=inscription"><?= htmlspecialchars(t("entete_compte_creer")) ?></a>
 <?php endif; ?>
   </p>
 

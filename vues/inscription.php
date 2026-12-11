@@ -18,31 +18,31 @@ require __DIR__ . "/entete.php";
 
   <section class="auth-visuel" aria-hidden="true">
 <?php if ($role === "artisan"): ?>
-    <p class="auth-surtitre">Une place pour vos gestes</p>
-    <p class="auth-accroche">Faites grandir votre atelier.</p>
+    <p class="auth-surtitre"><?= htmlspecialchars(t("inscription_surtitre_artisan")) ?></p>
+    <p class="auth-accroche"><?= htmlspecialchars(t("inscription_accroche_artisan")) ?></p>
     <div class="auth-image"></div>
-    <p>Votre espace réunit vos produits, vos événements et les échanges avec vos clients.</p>
+    <p><?= htmlspecialchars(t("inscription_texte_artisan")) ?></p>
 <?php else: ?>
-    <p class="auth-surtitre">Bienvenue dans la maison</p>
-    <p class="auth-accroche">Les belles histoires commencent ici.</p>
+    <p class="auth-surtitre"><?= htmlspecialchars(t("inscription_surtitre_client")) ?></p>
+    <p class="auth-accroche"><?= htmlspecialchars(t("inscription_accroche_client")) ?></p>
     <div class="auth-image"></div>
-    <p>Un seul compte pour vos commandes, vos réservations et vos échanges avec les artisans.</p>
+    <p><?= htmlspecialchars(t("inscription_texte_client")) ?></p>
 <?php endif; ?>
   </section>
 
   <section class="auth-carte">
     <!-- Onglets : de simples liens, la page se recharge avec le bon formulaire -->
-    <nav class="auth-onglets" aria-label="Type de compte">
-      <a href="index.php?cible=utilisateurs&amp;fonction=inscription&amp;role=client"<?= $role === "client" ? ' aria-current="page"' : "" ?>>Je suis client</a>
-      <a href="index.php?cible=utilisateurs&amp;fonction=inscription&amp;role=artisan"<?= $role === "artisan" ? ' aria-current="page"' : "" ?>>Je suis artisan</a>
+    <nav class="auth-onglets" aria-label="<?= htmlspecialchars(t("inscription_onglets")) ?>">
+      <a href="index.php?cible=utilisateurs&amp;fonction=inscription&amp;role=client"<?= $role === "client" ? ' aria-current="page"' : "" ?>><?= htmlspecialchars(t("inscription_onglet_client")) ?></a>
+      <a href="index.php?cible=utilisateurs&amp;fonction=inscription&amp;role=artisan"<?= $role === "artisan" ? ' aria-current="page"' : "" ?>><?= htmlspecialchars(t("inscription_onglet_artisan")) ?></a>
     </nav>
 
     <h1><?= htmlspecialchars($titre) ?></h1>
-    <p>Les champs marqués d'un * sont obligatoires.</p>
+    <p><?= htmlspecialchars(t("compte_obligatoires")) ?></p>
 
     <?php if ($erreurs !== []): ?>
       <p class="erreur" role="alert">
-        <?= htmlspecialchars($erreurs["general"] ?? "Certains champs sont à corriger, voir les messages en rouge.") ?>
+        <?= htmlspecialchars($erreurs["general"] ?? t("inscription_err_generale")) ?>
       </p>
     <?php endif; ?>
 
@@ -52,17 +52,17 @@ require __DIR__ . "/entete.php";
       <input type="hidden" name="role" value="<?= $role ?>">
 
       <fieldset>
-        <legend><?= $role === "artisan" ? "01 · Votre identité" : "Vos informations" ?></legend>
+        <legend><?= htmlspecialchars(t($role === "artisan" ? "inscription_bloc_identite" : "inscription_bloc_infos")) ?></legend>
 
         <div class="auth-ligne">
           <div class="auth-champ">
-            <label for="prenom">Prénom *</label>
+            <label for="prenom"><?= htmlspecialchars(t("inscription_prenom")) ?></label>
             <input type="text" id="prenom" name="prenom" value="<?= htmlspecialchars($valeurs["prenom"]) ?>"
                    maxlength="50" autocomplete="given-name" aria-describedby="erreur-prenom" required>
             <?php erreurChamp($erreurs, "prenom"); ?>
           </div>
           <div class="auth-champ">
-            <label for="nom">Nom *</label>
+            <label for="nom"><?= htmlspecialchars(t("inscription_nom")) ?></label>
             <input type="text" id="nom" name="nom" value="<?= htmlspecialchars($valeurs["nom"]) ?>"
                    maxlength="50" autocomplete="family-name" aria-describedby="erreur-nom" required>
             <?php erreurChamp($erreurs, "nom"); ?>
@@ -71,25 +71,25 @@ require __DIR__ . "/entete.php";
 
         <div class="auth-ligne">
           <div class="auth-champ">
-            <label for="email">Adresse e-mail *</label>
+            <label for="email"><?= htmlspecialchars(t("inscription_email")) ?></label>
             <input type="email" id="email" name="email" value="<?= htmlspecialchars($valeurs["email"]) ?>"
-                   maxlength="100" placeholder="vous@exemple.fr" autocomplete="email" aria-describedby="erreur-email" required>
+                   maxlength="100" placeholder="<?= htmlspecialchars(t("compte_email_placeholder")) ?>" autocomplete="email" aria-describedby="erreur-email" required>
             <?php erreurChamp($erreurs, "email"); ?>
           </div>
           <div class="auth-champ">
-            <label for="telephone">Téléphone *</label>
+            <label for="telephone"><?= htmlspecialchars(t("inscription_telephone")) ?></label>
             <input type="tel" id="telephone" name="telephone" value="<?= htmlspecialchars($valeurs["telephone"]) ?>"
-                   maxlength="20" placeholder="06 12 34 56 78" autocomplete="tel" aria-describedby="erreur-telephone" required>
+                   maxlength="20" placeholder="<?= htmlspecialchars(t("inscription_telephone_placeholder")) ?>" autocomplete="tel" aria-describedby="erreur-telephone" required>
             <?php erreurChamp($erreurs, "telephone"); ?>
           </div>
         </div>
 
         <div class="auth-champ">
-          <label for="mot_de_passe">Mot de passe * (<?= $longueurMin ?> caractères minimum)</label>
+          <label for="mot_de_passe"><?= htmlspecialchars(str_replace("{min}", (string) $longueurMin, t("inscription_mdp"))) ?></label>
           <div class="auth-mdp">
             <input type="password" id="mot_de_passe" name="mot_de_passe" minlength="<?= $longueurMin ?>"
                    autocomplete="new-password" aria-describedby="force-mdp erreur-mot_de_passe" required>
-            <button type="button" class="auth-voir" aria-controls="mot_de_passe" aria-pressed="false">Voir</button>
+            <button type="button" class="auth-voir" aria-controls="mot_de_passe" aria-pressed="false"><?= htmlspecialchars(t("compte_voir")) ?></button>
           </div>
           <!-- Rempli par js/utilisateurs.js pendant la frappe -->
           <div class="auth-force" aria-hidden="true"><span></span></div>
@@ -98,7 +98,7 @@ require __DIR__ . "/entete.php";
         </div>
 
         <div class="auth-champ">
-          <label for="confirmation">Confirmer le mot de passe *</label>
+          <label for="confirmation"><?= htmlspecialchars(t("inscription_confirmation")) ?></label>
           <input type="password" id="confirmation" name="confirmation" autocomplete="new-password"
                  aria-describedby="erreur-confirmation" required>
           <?php erreurChamp($erreurs, "confirmation"); ?>
@@ -107,43 +107,43 @@ require __DIR__ . "/entete.php";
 
 <?php if ($role === "artisan"): ?>
       <fieldset>
-        <legend>02 · Votre atelier</legend>
+        <legend><?= htmlspecialchars(t("inscription_bloc_atelier")) ?></legend>
 
         <div class="auth-champ">
-          <label for="nom_atelier">Nom de l'atelier / nom commercial</label>
+          <label for="nom_atelier"><?= htmlspecialchars(t("inscription_nom_atelier")) ?></label>
           <input type="text" id="nom_atelier" name="nom_atelier" value="<?= htmlspecialchars($valeurs["nom_atelier"]) ?>"
-                 maxlength="100" placeholder="Le nom que vos clients découvriront" autocomplete="organization">
+                 maxlength="100" placeholder="<?= htmlspecialchars(t("inscription_nom_atelier_placeholder")) ?>" autocomplete="organization">
           <?php erreurChamp($erreurs, "nom_atelier"); ?>
         </div>
 
         <div class="auth-champ">
-          <label for="description_atelier">Présentez votre atelier en quelques mots</label>
+          <label for="description_atelier"><?= htmlspecialchars(t("inscription_description")) ?></label>
           <textarea id="description_atelier" name="description_atelier" rows="3"
-                    placeholder="Votre savoir-faire, vos matières…"><?= htmlspecialchars($valeurs["description_atelier"]) ?></textarea>
+                    placeholder="<?= htmlspecialchars(t("inscription_description_placeholder")) ?>"><?= htmlspecialchars($valeurs["description_atelier"]) ?></textarea>
         </div>
 
         <div class="auth-champ">
-          <label for="adresse">Adresse postale *</label>
+          <label for="adresse"><?= htmlspecialchars(t("inscription_adresse")) ?></label>
           <input type="text" id="adresse" name="adresse" value="<?= htmlspecialchars($valeurs["adresse"]) ?>"
-                 maxlength="255" placeholder="Numéro et nom de la voie" autocomplete="address-line1" aria-describedby="erreur-adresse" required>
+                 maxlength="255" placeholder="<?= htmlspecialchars(t("inscription_adresse_placeholder")) ?>" autocomplete="address-line1" aria-describedby="erreur-adresse" required>
           <?php erreurChamp($erreurs, "adresse"); ?>
         </div>
 
         <div class="auth-champ">
-          <label for="complement_adresse">Complément d'adresse</label>
+          <label for="complement_adresse"><?= htmlspecialchars(t("inscription_complement")) ?></label>
           <input type="text" id="complement_adresse" name="complement_adresse" value="<?= htmlspecialchars($valeurs["complement_adresse"]) ?>"
-                 maxlength="255" placeholder="Bâtiment, étage, lieu-dit…" autocomplete="address-line2">
+                 maxlength="255" placeholder="<?= htmlspecialchars(t("inscription_complement_placeholder")) ?>" autocomplete="address-line2">
         </div>
 
         <div class="auth-ligne">
           <div class="auth-champ">
-            <label for="code_postal">Code postal *</label>
+            <label for="code_postal"><?= htmlspecialchars(t("inscription_code_postal")) ?></label>
             <input type="text" id="code_postal" name="code_postal" value="<?= htmlspecialchars($valeurs["code_postal"]) ?>"
                    maxlength="5" inputmode="numeric" placeholder="69002" autocomplete="postal-code" aria-describedby="erreur-code_postal" required>
             <?php erreurChamp($erreurs, "code_postal"); ?>
           </div>
           <div class="auth-champ">
-            <label for="ville">Ville *</label>
+            <label for="ville"><?= htmlspecialchars(t("inscription_ville")) ?></label>
             <input type="text" id="ville" name="ville" value="<?= htmlspecialchars($valeurs["ville"]) ?>"
                    maxlength="100" autocomplete="address-level2" aria-describedby="erreur-ville" required>
             <?php erreurChamp($erreurs, "ville"); ?>
@@ -152,19 +152,20 @@ require __DIR__ . "/entete.php";
 
         <div class="auth-ligne">
           <div class="auth-champ">
-            <label for="pays">Pays *</label>
+            <label for="pays"><?= htmlspecialchars(t("inscription_pays")) ?></label>
             <select id="pays" name="pays" autocomplete="country-name" aria-describedby="erreur-pays">
               <?php foreach ($paysAutorises as $pays): ?>
-                <option<?= $pays === $valeurs["pays"] ? " selected" : "" ?>><?= htmlspecialchars($pays) ?></option>
+                <!-- La valeur envoyée reste "France", "Belgique"… (rangée en base) ; seul le texte affiché est traduit -->
+                <option value="<?= htmlspecialchars($pays) ?>"<?= $pays === $valeurs["pays"] ? " selected" : "" ?>><?= htmlspecialchars(t("inscription_pays_" . strtolower($pays))) ?></option>
               <?php endforeach; ?>
             </select>
             <?php erreurChamp($erreurs, "pays"); ?>
           </div>
           <div class="auth-champ">
-            <label for="siret">Numéro SIRET * (14 chiffres)</label>
+            <label for="siret"><?= htmlspecialchars(t("inscription_siret")) ?></label>
             <input type="text" id="siret" name="siret" value="<?= htmlspecialchars($valeurs["siret"]) ?>"
                    maxlength="17" inputmode="numeric" placeholder="123 456 789 00012" aria-describedby="aide-siret erreur-siret" required>
-            <p class="auth-note" id="aide-siret">Sur votre avis de situation Sirene.</p>
+            <p class="auth-note" id="aide-siret"><?= htmlspecialchars(t("inscription_siret_aide")) ?></p>
             <?php erreurChamp($erreurs, "siret"); ?>
           </div>
         </div>
@@ -173,16 +174,20 @@ require __DIR__ . "/entete.php";
 
       <div class="auth-case">
         <input type="checkbox" id="cgu" name="cgu" aria-describedby="erreur-cgu" required>
-        <label for="cgu">J'accepte les <a href="index.php?cible=cgu" target="_blank">conditions générales d'utilisation</a> et la politique de confidentialité. *</label>
+        <label for="cgu"><?= htmlspecialchars(t("inscription_cgu_1")) ?> <a href="index.php?cible=cgu" target="_blank"><?= htmlspecialchars(t("inscription_cgu_lien")) ?></a> <?= htmlspecialchars(t("inscription_cgu_2")) ?></label>
       </div>
       <?php erreurChamp($erreurs, "cgu"); ?>
 
-      <button type="submit" class="auth-bouton"><?= $role === "artisan" ? "Créer mon compte artisan" : "Créer mon compte client" ?></button>
-      <p>Déjà de la maison ? <a class="auth-lien" href="index.php?cible=utilisateurs&amp;fonction=connexion">Se connecter</a></p>
+      <button type="submit" class="auth-bouton"><?= htmlspecialchars(t($role === "artisan" ? "inscription_bouton_artisan" : "inscription_bouton_client")) ?></button>
+      <p><?= htmlspecialchars(t("inscription_deja")) ?> <a class="auth-lien" href="index.php?cible=utilisateurs&amp;fonction=connexion"><?= htmlspecialchars(t("inscription_se_connecter")) ?></a></p>
     </form>
   </section>
 
 </div>
 
+<?php $clesJs = ["compte_voir", "compte_masquer", "compte_force", "compte_force_faible", "compte_force_moyen",
+                 "compte_force_bon", "compte_force_tres_bon", "compte_err_obligatoire", "compte_err_email",
+                 "compte_err_mdp_court", "compte_err_mdp_differents", "inscription_err_siret", "inscription_err_cgu"];
+      require __DIR__ . "/textes_js.php"; ?>
 <script src="js/utilisateurs.js" defer></script>
 <?php require __DIR__ . "/pied.php"; ?>

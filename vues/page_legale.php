@@ -6,34 +6,38 @@ require __DIR__ . "/entete.php";
 
 $sections = decouperTexteLegal($texte);
 ?>
-<nav class="fil-ariane" aria-label="Fil d'Ariane">
+<nav class="fil-ariane" aria-label="<?= htmlspecialchars(t("legal_fil_aria")) ?>">
   <ol>
-    <li><a href="index.php">Accueil</a></li>
+    <li><a href="index.php"><?= htmlspecialchars(t("legal_fil_accueil")) ?></a></li>
     <li aria-current="page"><?= htmlspecialchars($titre) ?></li>
   </ol>
 </nav>
 
 <article class="page-legale">
   <header class="page-legale-entete">
-    <p class="page-legale-rubrique">Informations légales</p>
+    <p class="page-legale-rubrique"><?= htmlspecialchars(t("legal_rubrique")) ?></p>
     <h1><?= htmlspecialchars($titre) ?></h1>
     <p><?= htmlspecialchars($intro) ?></p>
 <?php if ($dateMaj !== null): ?>
     <p class="page-legale-note">
 <?php if ($version !== null): ?>
-      Version <?= htmlspecialchars($version) ?> ·
+      <?= htmlspecialchars(str_replace("{version}", $version, t("legal_version"))) ?> ·
 <?php endif; ?>
-      Dernière mise à jour : <time datetime="<?= htmlspecialchars(substr($dateMaj, 0, 10)) ?>"><?= htmlspecialchars(dateEnFrancais($dateMaj)) ?></time>
+      <?= htmlspecialchars(t("legal_mise_a_jour")) ?> <time datetime="<?= htmlspecialchars(substr($dateMaj, 0, 10)) ?>"><?= htmlspecialchars(dateLisible($dateMaj)) ?></time>
     </p>
+<?php endif; ?>
+<?php if (t("legal_note_langue") !== ""): ?>
+    <!-- Vide en français : s'affiche seulement si la langue choisie a une phrase pour ça -->
+    <p class="page-legale-note"><?= htmlspecialchars(t("legal_note_langue")) ?></p>
 <?php endif; ?>
   </header>
 
 <?php if ($sections === []): ?>
-  <p>Ce texte n'est pas encore publié. Revenez bientôt.</p>
+  <p><?= htmlspecialchars(t("legal_pas_publie")) ?></p>
 <?php else: ?>
 
   <!-- Sommaire : un lien par titre de section -->
-  <nav class="page-legale-sommaire" aria-label="Sommaire">
+  <nav class="page-legale-sommaire" aria-label="<?= htmlspecialchars(t("legal_sommaire")) ?>">
     <ol>
 <?php foreach ($sections as $section): ?>
 <?php if ($section["titre"] !== ""): ?>

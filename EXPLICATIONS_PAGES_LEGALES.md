@@ -16,7 +16,7 @@ Un client, un artisan ou un visiteur qui ouvre une page `modifier` reçoit une e
 - `controleurs/cgu.php` et `controleurs/mentions.php` : un `switch` sur `fonction` (`voir` ou `modifier`).
   Ils vérifient le rôle, le jeton CSRF et les champs, puis choisissent la vue.
 - `vues/page_legale.php` : une seule vue publique pour les deux pages (fil d'Ariane, titre, date, sommaire, sections).
-- `vues/texte_legal.php` : deux petites fonctions d'affichage (`decouperTexteLegal` et `dateEnFrancais`).
+- `vues/texte_legal.php` : deux petites fonctions d'affichage (`decouperTexteLegal` et `dateLisible`).
 - `vues/cgu_admin.php`, `vues/mentions_admin.php` : les formulaires d'administration.
 - `vues/admin_menu.php` : le menu FAQ · CGU · Mentions légales, en haut des pages d'admin.
 - `vues/aide_texte_legal.php` : le rappel des règles d'écriture sous les zones de texte.

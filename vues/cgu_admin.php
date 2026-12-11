@@ -40,7 +40,7 @@
 <?php foreach ($versions as $i => $v): ?>
       <tr>
         <td><?= htmlspecialchars($v["version"]) ?><?= $i === 0 ? " (en ligne)" : "" ?></td>
-        <td><?= htmlspecialchars(dateEnFrancais($v["date_publication"])) ?></td>
+        <td><?= htmlspecialchars(dateLisible($v["date_publication"])) ?></td>
       </tr>
 <?php endforeach; ?>
     </tbody>

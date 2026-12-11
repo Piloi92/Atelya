@@ -94,3 +94,17 @@ La fonction `mail()` de PHP a besoin d'un serveur d'envoi. Avec XAMPP (Windows) 
 Tant que ce n'est pas configuré, sur `localhost`, la page affiche le lien à l'écran (« Mode test ») pour pouvoir tester. Sur le vrai serveur, ce lien n'apparaît jamais.
 
 Penser à changer `URL_SITE` en haut du contrôleur sur le vrai serveur.
+
+## Traduction FR / EN (toutes mes pages publiques)
+- Aucun texte en dur : la vue affiche `<?= htmlspecialchars(t("connexion_h1")) ?>`.
+  Les textes français sont dans `lang/fr.php`, bloc « Pages de Gwen ». L'anglais est dans `lang/en.php`.
+  Si une clé manque en anglais, `t()` affiche le français.
+- Textes avec une valeur dedans : on écrit un mot entre accolades dans la traduction,
+  puis on le remplace dans le code : `str_replace("{prenom}", $prenom, t("inscription_message_ok"))`.
+- Messages d'erreur : le contrôleur les écrit aussi avec `t()`.
+- JavaScript : il ne peut pas appeler `t()` (c'est du PHP). La vue écrit donc les textes utiles dans
+  `<script id="textes-js" type="application/json">` (fichier `vues/textes_js.php`) ; le JavaScript les lit
+  avec `JSON.parse()` dans la constante `TEXTES`, par exemple `TEXTES.compte_voir`.
+- Valeurs rangées en base (pays, sujet du contact) : on garde une valeur fixe (`France`, `compte`) et
+  on ne traduit que le texte affiché.
+

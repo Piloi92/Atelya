@@ -12,8 +12,8 @@ $fonction = $_GET["fonction"] ?? "voir";
 switch ($fonction) {
     case "voir":
         $mentions = lireMentions();
-        $titre = "Mentions légales";
-        $intro = "Informations prévues par la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique.";
+        $titre = t("mentions_titre");
+        $intro = t("mentions_intro");
         $texte = $mentions === false ? "" : $mentions["contenu"];
         $dateMaj = $mentions === false ? null : $mentions["date_modification"];
         $version = null;
@@ -25,8 +25,8 @@ switch ($fonction) {
         // (voir ouvrirSession() dans controleurs/utilisateurs.php).
         if (($_SESSION["utilisateur"]["role"] ?? "") !== "admin") {
             http_response_code(403);
-            $titre = "Accès refusé";
-            $message = "Cette page est réservée aux administrateurs.";
+            $titre = t("erreur_acces_titre");
+            $message = t("erreur_acces_admin");
             require __DIR__ . "/../vues/erreur.php";
             exit;
         }
@@ -67,7 +67,7 @@ switch ($fonction) {
 
     default:
         http_response_code(404);
-        $titre = "Page introuvable";
-        $message = "Cette fonction n'existe pas.";
+        $titre = t("erreur_introuvable_titre");
+        $message = t("erreur_fonction");
         require __DIR__ . "/../vues/erreur.php";
 }

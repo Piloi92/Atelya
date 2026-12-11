@@ -12,8 +12,8 @@ $fonction = $_GET["fonction"] ?? "voir";
 switch ($fonction) {
     case "voir":
         $cgu = derniereCgu();
-        $titre = "Conditions générales d'utilisation";
-        $intro = "Ces conditions encadrent l'utilisation du site Atelya par les visiteurs, les clients et les artisans.";
+        $titre = t("cgu_titre");
+        $intro = t("cgu_intro");
         $texte = $cgu === false ? "" : $cgu["contenu"];
         $dateMaj = $cgu === false ? null : $cgu["date_publication"];
         $version = $cgu === false ? null : $cgu["version"];
@@ -23,8 +23,8 @@ switch ($fonction) {
     case "modifier":
         if (($_SESSION["utilisateur"]["role"] ?? "") !== "admin") {
             http_response_code(403);
-            $titre = "Accès refusé";
-            $message = "Cette page est réservée aux administrateurs.";
+            $titre = t("erreur_acces_titre");
+            $message = t("erreur_acces_admin");
             require __DIR__ . "/../vues/erreur.php";
             exit;
         }
@@ -69,7 +69,7 @@ switch ($fonction) {
 
     default:
         http_response_code(404);
-        $titre = "Page introuvable";
-        $message = "Cette fonction n'existe pas.";
+        $titre = t("erreur_introuvable_titre");
+        $message = t("erreur_fonction");
         require __DIR__ . "/../vues/erreur.php";
 }

@@ -1,4 +1,14 @@
-<?php /* Variables : $titre, $messages, $nbATraiter, $csrf. */ ?>
+<?php /* Variables : $titre, $messages, $nbATraiter, $csrf. */
+
+// Le sujet est rangé en base sous forme de code ("compte", "autre"…).
+// On affiche son texte traduit ; si le code est inconnu (ancien message), on l'affiche tel quel.
+function libelleSujet(string $sujet): string
+{
+    $cle = "contact_sujet_" . $sujet;
+    $texte = t($cle);
+    return $texte === $cle ? $sujet : $texte;   // t() renvoie la clé elle-même si elle n'existe pas
+}
+?>
 <?php require __DIR__ . "/entete.php"; ?>
 <?php $actif = "contact"; require __DIR__ . "/admin_menu.php"; ?>
 <h1><?= htmlspecialchars($titre) ?></h1>
@@ -11,7 +21,7 @@
   <?php foreach ($messages as $m): ?>
     <article class="contact-message<?= $m["traite"] ? " contact-traite" : "" ?>">
       <header>
-        <h2><?= htmlspecialchars($m["sujet"]) ?></h2>
+        <h2><?= htmlspecialchars(libelleSujet($m["sujet"])) ?></h2>
         <p>
           De <strong><?= htmlspecialchars($m["nom"]) ?></strong>
           (<a href="mailto:<?= htmlspecialchars($m["email"]) ?>"><?= htmlspecialchars($m["email"]) ?></a>)
@@ -23,7 +33,7 @@
       <p><?= nl2br(htmlspecialchars($m["contenu"])) ?></p>
 
       <div class="contact-actions">
-        <a href="mailto:<?= htmlspecialchars($m["email"]) ?>?subject=<?= rawurlencode("Re : " . $m["sujet"]) ?>">Répondre par e-mail</a>
+        <a href="mailto:<?= htmlspecialchars($m["email"]) ?>?subject=<?= rawurlencode("Re : " . libelleSujet($m["sujet"])) ?>">Répondre par e-mail</a>
 
         <form method="post" action="index.php?cible=contact&amp;fonction=traiter">
           <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrf) ?>">

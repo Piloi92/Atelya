@@ -53,8 +53,8 @@ switch ($fonction) {
 
     default:
         http_response_code(404);
-        $titre = "Page introuvable";
-        $message = "Cette fonction n'existe pas.";
+        $titre = t("erreur_introuvable_titre");
+        $message = t("erreur_fonction");
         require __DIR__ . "/../vues/erreur.php";
 }
 
@@ -78,17 +78,21 @@ function pageConnexion(): void
         $motDePasse = $_POST["mot_de_passe"] ?? "";
 
         if (!formulaireAuthentique()) {
-            $erreur = "La page a expiré. Merci de réessayer.";
+            $erreur = t("erreur_page_expiree");
         } elseif (tropDEssais()) {
-            $erreur = "Trop d'essais. Patientez une minute avant de recommencer.";
+            $erreur = t("connexion_err_essais");
         } else {
             $utilisateur = utilisateurParEmail($email);
 
             // password_verify compare le mot de passe tapé avec la version hachée en base.
             if ($utilisateur !== false && password_verify($motDePasse, $utilisateur["mot_de_passe"])) {
                 ouvrirSession($utilisateur);
-                $_SESSION["message"] = "Bonjour " . $utilisateur["prenom"] . ", vous êtes connecté(e) "
-                    . "(compte " . nomDuRole($utilisateur["role"]) . ").";
+                // {prenom} et {role} sont remplacés par les vraies valeurs dans le texte traduit
+                $_SESSION["message"] = str_replace(
+                    ["{prenom}", "{role}"],
+                    [$utilisateur["prenom"], nomDuRole($utilisateur["role"])],
+                    t("connexion_message_ok")
+                );
                 // Chaque rôle arrive sur sa page : l'admin sur le back office, les autres sur l'accueil.
                 redirection(pageDuRole($utilisateur["role"]));
             }
@@ -96,11 +100,11 @@ function pageConnexion(): void
             // Même message que l'e-mail ou le mot de passe soit faux :
             // on ne révèle pas quels e-mails ont un compte.
             noterEchec();
-            $erreur = "E-mail ou mot de passe incorrect.";
+            $erreur = t("connexion_err_identifiants");
         }
     }
 
-    $titre = "Connexion";
+    $titre = t("connexion_titre");
     $csrf = jetonCsrf();
     require __DIR__ . "/../vues/connexion.php";
 }
@@ -124,7 +128,7 @@ function pageInscription(): void
 
     if ($_SERVER["REQUEST_METHOD"] === "POST") {
         if (!formulaireAuthentique()) {
-            $erreurs["general"] = "La page a expiré. Merci de réessayer.";
+            $erreurs["general"] = t("erreur_page_expiree");
         } else {
             $erreurs = verifierInscription($valeurs, $role);
         }
@@ -139,12 +143,12 @@ function pageInscription(): void
                 "nom" => $valeurs["nom"],
                 "role" => $role,
             ]);
-            $_SESSION["message"] = "Bienvenue " . $valeurs["prenom"] . " ! Votre compte est créé.";
+            $_SESSION["message"] = str_replace("{prenom}", $valeurs["prenom"], t("inscription_message_ok"));
             redirection("index.php");
         }
     }
 
-    $titre = $role === "artisan" ? "Créer un compte artisan" : "Créer un compte client";
+    $titre = t($role === "artisan" ? "inscription_titre_artisan" : "inscription_titre_client");
     $csrf = jetonCsrf();
     $paysAutorises = PAYS_AUTORISES;
     $longueurMin = MDP_LONGUEUR_MIN;
@@ -160,7 +164,7 @@ function deconnexion(): void
         $_SESSION = [];
         session_destroy();
         session_start();
-        $_SESSION["message"] = "Vous êtes déconnecté(e). À bientôt !";
+        $_SESSION["message"] = t("connexion_message_deconnexion");
     }
     redirection("index.php");
 }
@@ -180,9 +184,9 @@ function pageMotDePasseOublie(): void
         $email = trim($_POST["email"] ?? "");
 
         if (!formulaireAuthentique()) {
-            $erreur = "La page a expiré. Merci de réessayer.";
+            $erreur = t("erreur_page_expiree");
         } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $erreur = "Saisissez une adresse e-mail valide.";
+            $erreur = t("compte_err_email");
         } else {
             $utilisateur = utilisateurParEmail($email);
 
@@ -209,7 +213,7 @@ function pageMotDePasseOublie(): void
         }
     }
 
-    $titre = "Mot de passe oublié";
+    $titre = t("mdp_oublie_titre");
     $csrf = jetonCsrf();
     require __DIR__ . "/../vues/mot_de_passe_oublie.php";
 }
@@ -229,7 +233,7 @@ function pageReinitialiser(): void
         $confirmation = $_POST["confirmation"] ?? "";
 
         if (!formulaireAuthentique()) {
-            $erreurs["general"] = "La page a expiré. Merci de réessayer.";
+            $erreurs["general"] = t("erreur_page_expiree");
         } else {
             $erreurs = verifierMotDePasse($motDePasse, $confirmation);
         }
@@ -238,12 +242,12 @@ function pageReinitialiser(): void
             modifierMotDePasse((int) $demande["id_utilisateur"], password_hash($motDePasse, PASSWORD_DEFAULT));
             marquerDemandeUtilisee((int) $demande["id_reinitialisation"]);
 
-            $_SESSION["message"] = "Votre mot de passe est modifié. Vous pouvez vous connecter.";
+            $_SESSION["message"] = t("reinit_message_ok");
             redirection("index.php?cible=utilisateurs&fonction=connexion");
         }
     }
 
-    $titre = "Nouveau mot de passe";
+    $titre = t("reinit_titre");
     $lienValide = $demande !== false;
     $csrf = jetonCsrf();
     $longueurMin = MDP_LONGUEUR_MIN;
@@ -281,52 +285,52 @@ function verifierInscription(array $v, string $role): array
 
     // --- Champs communs ---
     if ($v["prenom"] === "" || mb_strlen($v["prenom"]) > 50) {
-        $erreurs["prenom"] = "Indiquez votre prénom (50 caractères maximum).";
+        $erreurs["prenom"] = t("inscription_err_prenom");
     }
     if ($v["nom"] === "" || mb_strlen($v["nom"]) > 50) {
-        $erreurs["nom"] = "Indiquez votre nom (50 caractères maximum).";
+        $erreurs["nom"] = t("inscription_err_nom");
     }
 
     if (!filter_var($v["email"], FILTER_VALIDATE_EMAIL) || mb_strlen($v["email"]) > 100) {
-        $erreurs["email"] = "Saisissez une adresse e-mail valide, par exemple vous@exemple.fr.";
+        $erreurs["email"] = t("compte_err_email");
     } elseif (emailExiste($v["email"])) {
-        $erreurs["email"] = "Un compte existe déjà avec cette adresse. Connectez-vous ou utilisez « Mot de passe oublié ».";
+        $erreurs["email"] = t("inscription_err_email_existe");
     }
 
     // Téléphone : chiffres, espaces, +, points et tirets, entre 10 et 20 caractères.
     if (!preg_match("/^[0-9 +.\-]{10,20}$/", $v["telephone"])) {
-        $erreurs["telephone"] = "Saisissez un numéro de téléphone valide, par exemple 06 12 34 56 78.";
+        $erreurs["telephone"] = t("inscription_err_telephone");
     }
 
     $erreurs += verifierMotDePasse($_POST["mot_de_passe"] ?? "", $_POST["confirmation"] ?? "");
 
     if (!isset($_POST["cgu"])) {
-        $erreurs["cgu"] = "Vous devez accepter les conditions d'utilisation.";
+        $erreurs["cgu"] = t("inscription_err_cgu");
     }
 
     // --- Champs en plus pour un artisan ---
     if ($role === "artisan") {
         if (mb_strlen($v["nom_atelier"]) > 100) {
-            $erreurs["nom_atelier"] = "100 caractères maximum.";
+            $erreurs["nom_atelier"] = t("inscription_err_nom_atelier");
         }
         if ($v["adresse"] === "" || mb_strlen($v["adresse"]) > 255) {
-            $erreurs["adresse"] = "Indiquez le numéro et le nom de la voie.";
+            $erreurs["adresse"] = t("inscription_err_adresse");
         }
         // Code postal : 5 chiffres en France, 4 en Belgique et en Suisse.
         if (!preg_match("/^[0-9]{4,5}$/", $v["code_postal"])) {
-            $erreurs["code_postal"] = "Saisissez un code postal valide (4 ou 5 chiffres).";
+            $erreurs["code_postal"] = t("inscription_err_code_postal");
         }
         if ($v["ville"] === "" || mb_strlen($v["ville"]) > 100) {
-            $erreurs["ville"] = "Indiquez votre ville.";
+            $erreurs["ville"] = t("inscription_err_ville");
         }
         if (!in_array($v["pays"], PAYS_AUTORISES, true)) {
-            $erreurs["pays"] = "Choisissez un pays dans la liste.";
+            $erreurs["pays"] = t("inscription_err_pays");
         }
         // SIRET : exactement 14 chiffres.
         if (!preg_match("/^[0-9]{14}$/", $v["siret"])) {
-            $erreurs["siret"] = "Le SIRET contient exactement 14 chiffres.";
+            $erreurs["siret"] = t("inscription_err_siret");
         } elseif (siretExiste($v["siret"])) {
-            $erreurs["siret"] = "Ce SIRET est déjà utilisé par un compte artisan.";
+            $erreurs["siret"] = t("inscription_err_siret_existe");
         }
     }
 
@@ -338,9 +342,9 @@ function verifierMotDePasse(string $motDePasse, string $confirmation): array
 {
     $erreurs = [];
     if (mb_strlen($motDePasse) < MDP_LONGUEUR_MIN) {
-        $erreurs["mot_de_passe"] = "Le mot de passe doit contenir au moins " . MDP_LONGUEUR_MIN . " caractères.";
+        $erreurs["mot_de_passe"] = str_replace("{min}", (string) MDP_LONGUEUR_MIN, t("compte_err_mdp_court"));
     } elseif ($motDePasse !== $confirmation) {
-        $erreurs["confirmation"] = "Les deux mots de passe ne sont pas identiques.";
+        $erreurs["confirmation"] = t("compte_err_mdp_differents");
     }
     return $erreurs;
 }
@@ -395,11 +399,13 @@ function pageDuRole(string $role): string
     return "index.php";
 }
 
-// Nom du rôle pour les messages affichés.
+// Nom du rôle pour les messages affichés (traduit : compte_role_client, compte_role_artisan, compte_role_admin).
 function nomDuRole(string $role): string
 {
-    $noms = ["client" => "client", "artisan" => "artisan", "admin" => "administrateur"];
-    return $noms[$role] ?? "client";
+    if (!in_array($role, ["client", "artisan", "admin"], true)) {
+        $role = "client";
+    }
+    return t("compte_role_" . $role);
 }
 
 // Vrai si quelqu'un est connecté.
@@ -483,15 +489,9 @@ function estEnLocal(): bool
 // Envoie l'e-mail avec le lien de réinitialisation. Retourne true si l'envoi a marché.
 function envoyerMailReinitialisation(string $email, string $prenom, string $lien): bool
 {
-    $sujet = "Atelya - Réinitialiser votre mot de passe";
-
-    $message = "Bonjour " . $prenom . ",\n\n"
-        . "Vous avez demandé à changer votre mot de passe Atelya.\n"
-        . "Cliquez sur ce lien pour en choisir un nouveau (valable 1 heure) :\n\n"
-        . $lien . "\n\n"
-        . "Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail :\n"
-        . "votre mot de passe actuel reste valable.\n\n"
-        . "L'équipe Atelya";
+    // L'e-mail est écrit dans la langue choisie sur le site au moment de la demande.
+    $sujet = t("mdp_oublie_mail_sujet");
+    $message = str_replace(["{prenom}", "{lien}"], [$prenom, $lien], t("mdp_oublie_mail_texte"));
 
     $entetes = "From: Atelya <" . MAIL_EXPEDITEUR . ">\r\n"
         . "Content-Type: text/plain; charset=UTF-8";

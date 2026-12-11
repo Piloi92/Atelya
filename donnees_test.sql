@@ -34,8 +34,8 @@ Le site utilise seulement un cookie de session, nécessaire pour rester connect�
 
 -- Messages de contact (TACHE-23) : un à traiter, un déjà traité
 INSERT INTO message_contact (nom, email, sujet, contenu, traite) VALUES
-  ('Léa Martin', 'lea.martin@test.fr', 'Événement ou atelier', 'Bonjour, l''atelier céramique du samedi est-il adapté aux débutants ?', 0),
-  ('Paul Durand', 'paul.durand@test.fr', 'Mon compte', 'Je n''arrive pas à modifier mon adresse e-mail depuis mon profil.', 1);
+  ('Léa Martin', 'lea.martin@test.fr', 'evenement', 'Bonjour, l''atelier céramique du samedi est-il adapté aux débutants ?', 0),
+  ('Paul Durand', 'paul.durand@test.fr', 'compte', 'Je n''arrive pas à modifier mon adresse e-mail depuis mon profil.', 1);
 
 -- CGU : chaque publication est une nouvelle ligne (version). La plus récente est affichée.
 INSERT INTO cgu (version, contenu) VALUES ('1.0', '## Objet
