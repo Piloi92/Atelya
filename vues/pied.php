@@ -22,7 +22,7 @@
       <h2><?= htmlspecialchars(t("pied_ecoute")) ?></h2>
       <ul>
         <li><a href="index.php?cible=faq"><?= htmlspecialchars(t("pied_faq")) ?></a></li>
-        <li><a href="#"><?= htmlspecialchars(t("pied_contact")) ?></a></li>
+        <li><a href="index.php?cible=contact"><?= htmlspecialchars(t("pied_contact")) ?></a></li>
       </ul>
     </nav>
 
